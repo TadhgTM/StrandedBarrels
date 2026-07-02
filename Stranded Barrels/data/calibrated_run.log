@@ -1,0 +1,303 @@
+======================================================================
+CALIBRATED RUN  (data-anchored price process)
+======================================================================
+  mu_H=4.1768 (P_H=$65)  mu_L=3.6781 (P_L=$40)
+  rho=0.8044  sigma=0.2657  pi_HL=0.0259  pi_LH(data)=0.8363
+  theta=0.65  r=0.05  beta=0.95  grid=14x8x28x2x7
+
+[1] Cournot MPRE - business as usual (transient low regime)
+MPRE iteration 1/18
+  max damped |ΔQ_-| = 18.200 | default rate = 0.0% | mean stranded = 11.6%
+MPRE iteration 2/18
+  max damped |ΔQ_-| = 14.560 | default rate = 0.0% | mean stranded = 6.5%
+MPRE iteration 3/18
+  max damped |ΔQ_-| = 11.648 | default rate = 0.0% | mean stranded = 12.6%
+MPRE iteration 4/18
+  max damped |ΔQ_-| = 18.200 | default rate = 0.0% | mean stranded = 6.7%
+MPRE iteration 5/18
+  max damped |ΔQ_-| = 14.560 | default rate = 0.0% | mean stranded = 4.9%
+MPRE iteration 6/18
+  max damped |ΔQ_-| = 11.648 | default rate = 0.0% | mean stranded = 3.6%
+MPRE iteration 7/18
+  max damped |ΔQ_-| = 5.468 | default rate = 0.0% | mean stranded = 4.5%
+MPRE iteration 8/18
+  max damped |ΔQ_-| = 9.318 | default rate = 0.0% | mean stranded = 5.7%
+MPRE iteration 9/18
+  max damped |ΔQ_-| = 3.914 | default rate = 0.0% | mean stranded = 2.3%
+MPRE iteration 10/18
+  max damped |ΔQ_-| = 2.981 | default rate = 0.0% | mean stranded = 4.7%
+MPRE iteration 11/18
+  max damped |ΔQ_-| = 3.236 | default rate = 0.0% | mean stranded = 1.7%
+MPRE iteration 12/18
+  max damped |ΔQ_-| = 2.602 | default rate = 0.0% | mean stranded = 4.0%
+MPRE iteration 13/18
+  max damped |ΔQ_-| = 2.297 | default rate = 0.0% | mean stranded = 3.7%
+MPRE iteration 14/18
+  max damped |ΔQ_-| = 7.455 | default rate = 0.0% | mean stranded = 5.4%
+MPRE iteration 15/18
+  max damped |ΔQ_-| = 5.964 | default rate = 0.0% | mean stranded = 3.3%
+MPRE iteration 16/18
+  max damped |ΔQ_-| = 1.508 | default rate = 0.0% | mean stranded = 6.3%
+MPRE iteration 17/18
+  max damped |ΔQ_-| = 1.508 | default rate = 0.0% | mean stranded = 2.3%
+MPRE iteration 18/18
+  max damped |ΔQ_-| = 4.771 | default rate = 0.0% | mean stranded = 2.0%
+    default(t0)=0.0% default(cum)=4.2% stranded=3.9%
+
+[2] Cournot MPRE - energy transition (pi_LH -> 0.02, near-absorbing)
+MPRE iteration 1/18
+  max damped |ΔQ_-| = 18.200 | default rate = 0.0% | mean stranded = 12.7%
+MPRE iteration 2/18
+  max damped |ΔQ_-| = 14.465 | default rate = 0.0% | mean stranded = 9.9%
+MPRE iteration 3/18
+  max damped |ΔQ_-| = 11.522 | default rate = 0.0% | mean stranded = 9.3%
+MPRE iteration 4/18
+  max damped |ΔQ_-| = 12.410 | default rate = 0.0% | mean stranded = 7.3%
+MPRE iteration 5/18
+  max damped |ΔQ_-| = 9.928 | default rate = 0.0% | mean stranded = 3.5%
+MPRE iteration 6/18
+  max damped |ΔQ_-| = 7.947 | default rate = 0.0% | mean stranded = 6.0%
+MPRE iteration 7/18
+  max damped |ΔQ_-| = 8.037 | default rate = 0.0% | mean stranded = 3.3%
+MPRE iteration 8/18
+  max damped |ΔQ_-| = 5.190 | default rate = 0.0% | mean stranded = 3.2%
+MPRE iteration 9/18
+  max damped |ΔQ_-| = 6.354 | default rate = 0.0% | mean stranded = 6.9%
+MPRE iteration 10/18
+  max damped |ΔQ_-| = 5.083 | default rate = 0.0% | mean stranded = 5.1%
+MPRE iteration 11/18
+  max damped |ΔQ_-| = 5.294 | default rate = 0.0% | mean stranded = 2.3%
+MPRE iteration 12/18
+  max damped |ΔQ_-| = 3.022 | default rate = 0.0% | mean stranded = 4.9%
+MPRE iteration 13/18
+  max damped |ΔQ_-| = 3.300 | default rate = 0.0% | mean stranded = 2.6%
+MPRE iteration 14/18
+  max damped |ΔQ_-| = 3.406 | default rate = 0.0% | mean stranded = 5.5%
+MPRE iteration 15/18
+  max damped |ΔQ_-| = 2.827 | default rate = 0.0% | mean stranded = 3.1%
+MPRE iteration 16/18
+  max damped |ΔQ_-| = 1.690 | default rate = 0.0% | mean stranded = 4.5%
+MPRE iteration 17/18
+  max damped |ΔQ_-| = 1.352 | default rate = 0.0% | mean stranded = 2.1%
+MPRE iteration 18/18
+  max damped |ΔQ_-| = 1.081 | default rate = 0.0% | mean stranded = 3.9%
+    default=0.0% stranded=5.8%
+
+[3] Anticipated-shock backward induction (forward-looking lender)
+============================================================
+Anticipated Shock MPRE  (tau_bar=6, Delta=0.50, lender=forward_looking)
+============================================================
+
+[pre-news] Solving no-announcement MPRE...
+MPRE iteration 1/18
+  max damped |ΔQ_-| = 18.200 | default rate = 0.0% | mean stranded = 13.8%
+MPRE iteration 2/18
+  max damped |ΔQ_-| = 14.560 | default rate = 0.0% | mean stranded = 7.1%
+MPRE iteration 3/18
+  max damped |ΔQ_-| = 12.042 | default rate = 0.0% | mean stranded = 6.3%
+MPRE iteration 4/18
+  max damped |ΔQ_-| = 9.362 | default rate = 0.0% | mean stranded = 8.4%
+MPRE iteration 5/18
+  max damped |ΔQ_-| = 14.560 | default rate = 0.0% | mean stranded = 5.1%
+MPRE iteration 6/18
+  max damped |ΔQ_-| = 11.648 | default rate = 0.0% | mean stranded = 3.4%
+MPRE iteration 7/18
+  max damped |ΔQ_-| = 4.807 | default rate = 0.0% | mean stranded = 4.4%
+MPRE iteration 8/18
+  max damped |ΔQ_-| = 3.849 | default rate = 0.0% | mean stranded = 1.1%
+MPRE iteration 9/18
+  max damped |ΔQ_-| = 9.318 | default rate = 0.0% | mean stranded = 3.7%
+MPRE iteration 10/18
+  max damped |ΔQ_-| = 2.491 | default rate = 0.0% | mean stranded = 2.0%
+MPRE iteration 11/18
+  max damped |ΔQ_-| = 2.792 | default rate = 0.0% | mean stranded = 3.6%
+MPRE iteration 12/18
+  max damped |ΔQ_-| = 2.082 | default rate = 0.0% | mean stranded = 4.5%
+MPRE iteration 13/18
+  max damped |ΔQ_-| = 1.535 | default rate = 0.0% | mean stranded = 2.8%
+MPRE iteration 14/18
+  max damped |ΔQ_-| = 6.066 | default rate = 0.0% | mean stranded = 6.4%
+MPRE iteration 15/18
+  max damped |ΔQ_-| = 2.826 | default rate = 0.0% | mean stranded = 3.3%
+MPRE iteration 16/18
+  max damped |ΔQ_-| = 6.242 | default rate = 0.0% | mean stranded = 5.9%
+MPRE iteration 17/18
+  max damped |ΔQ_-| = 1.346 | default rate = 0.0% | mean stranded = 2.6%
+MPRE iteration 18/18
+  max damped |ΔQ_-| = 1.077 | default rate = 0.0% | mean stranded = 3.9%
+
+[tau=0] Solving post-shock MPRE...
+MPRE iteration 1/18
+  max damped |ΔQ_-| = 18.200 | default rate = 35.4% | mean stranded = 56.1%
+MPRE iteration 2/18
+  max damped |ΔQ_-| = 14.560 | default rate = 19.3% | mean stranded = 46.6%
+MPRE iteration 3/18
+  max damped |ΔQ_-| = 11.648 | default rate = 7.8% | mean stranded = 41.1%
+MPRE iteration 4/18
+  max damped |ΔQ_-| = 9.330 | default rate = 3.6% | mean stranded = 38.5%
+MPRE iteration 5/18
+  max damped |ΔQ_-| = 18.200 | default rate = 2.1% | mean stranded = 35.9%
+MPRE iteration 6/18
+  max damped |ΔQ_-| = 14.560 | default rate = 3.1% | mean stranded = 39.0%
+MPRE iteration 7/18
+  max damped |ΔQ_-| = 4.858 | default rate = 3.6% | mean stranded = 37.2%
+MPRE iteration 8/18
+  max damped |ΔQ_-| = 11.648 | default rate = 5.7% | mean stranded = 29.8%
+MPRE iteration 9/18
+  max damped |ΔQ_-| = 9.318 | default rate = 7.3% | mean stranded = 30.6%
+MPRE iteration 10/18
+  max damped |ΔQ_-| = 2.990 | default rate = 8.3% | mean stranded = 27.0%
+MPRE iteration 11/18
+  max damped |ΔQ_-| = 3.550 | default rate = 7.8% | mean stranded = 32.0%
+MPRE iteration 12/18
+  max damped |ΔQ_-| = 2.689 | default rate = 8.3% | mean stranded = 27.0%
+MPRE iteration 13/18
+  max damped |ΔQ_-| = 7.455 | default rate = 9.9% | mean stranded = 28.1%
+MPRE iteration 14/18
+  max damped |ΔQ_-| = 1.220 | default rate = 8.9% | mean stranded = 27.6%
+MPRE iteration 15/18
+  max damped |ΔQ_-| = 1.056 | default rate = 9.4% | mean stranded = 25.9%
+MPRE iteration 16/18
+  max damped |ΔQ_-| = 5.964 | default rate = 10.4% | mean stranded = 33.1%
+MPRE iteration 17/18
+  max damped |ΔQ_-| = 0.880 | default rate = 10.4% | mean stranded = 28.6%
+MPRE iteration 18/18
+  max damped |ΔQ_-| = 1.617 | default rate = 10.4% | mean stranded = 29.1%
+
+[tau=1] Backward-induction MPRE step...
+  MPRE iter 1: |ΔQ_{-i}| = 18.200 | default = 0.0% | stranded = 3.1%
+  MPRE iter 2: |ΔQ_{-i}| = 14.560 | default = 0.0% | stranded = 3.1%
+  MPRE iter 3: |ΔQ_{-i}| = 11.648 | default = 0.0% | stranded = 1.9%
+  MPRE iter 4: |ΔQ_{-i}| = 9.150 | default = 0.0% | stranded = 1.8%
+  MPRE iter 5: |ΔQ_{-i}| = 9.318 | default = 0.0% | stranded = 4.6%
+  MPRE iter 6: |ΔQ_{-i}| = 7.455 | default = 0.0% | stranded = 3.3%
+  MPRE iter 7: |ΔQ_{-i}| = 14.560 | default = 0.0% | stranded = 3.4%
+  MPRE iter 8: |ΔQ_{-i}| = 11.648 | default = 0.0% | stranded = 5.4%
+  MPRE iter 9: |ΔQ_{-i}| = 4.771 | default = 0.0% | stranded = 5.1%
+  MPRE iter 10: |ΔQ_{-i}| = 3.112 | default = 0.0% | stranded = 5.2%
+  MPRE iter 11: |ΔQ_{-i}| = 2.928 | default = 0.0% | stranded = 6.7%
+  MPRE iter 12: |ΔQ_{-i}| = 4.105 | default = 0.0% | stranded = 7.1%
+  MPRE iter 13: |ΔQ_{-i}| = 3.487 | default = 0.0% | stranded = 7.0%
+  MPRE iter 14: |ΔQ_{-i}| = 11.156 | default = 0.0% | stranded = 3.7%
+  MPRE iter 15: |ΔQ_{-i}| = 5.604 | default = 0.0% | stranded = 4.7%
+  MPRE iter 16: |ΔQ_{-i}| = 1.797 | default = 0.0% | stranded = 5.7%
+  MPRE iter 17: |ΔQ_{-i}| = 7.455 | default = 0.0% | stranded = 7.4%
+  MPRE iter 18: |ΔQ_{-i}| = 2.725 | default = 0.0% | stranded = 5.3%
+
+[tau=2] Backward-induction MPRE step...
+  MPRE iter 1: |ΔQ_{-i}| = 4.022 | default = 0.0% | stranded = 5.4%
+  MPRE iter 2: |ΔQ_{-i}| = 5.964 | default = 0.0% | stranded = 7.0%
+  MPRE iter 3: |ΔQ_{-i}| = 4.771 | default = 0.0% | stranded = 3.5%
+  MPRE iter 4: |ΔQ_{-i}| = 3.817 | default = 0.0% | stranded = 7.6%
+  MPRE iter 5: |ΔQ_{-i}| = 3.383 | default = 0.0% | stranded = 2.6%
+  MPRE iter 6: |ΔQ_{-i}| = 1.914 | default = 0.0% | stranded = 5.0%
+  MPRE iter 7: |ΔQ_{-i}| = 1.532 | default = 0.0% | stranded = 8.2%
+  MPRE iter 8: |ΔQ_{-i}| = 2.213 | default = 0.0% | stranded = 7.8%
+  MPRE iter 9: |ΔQ_{-i}| = 1.594 | default = 0.0% | stranded = 6.8%
+  MPRE iter 10: |ΔQ_{-i}| = 1.407 | default = 0.0% | stranded = 5.6%
+  MPRE iter 11: |ΔQ_{-i}| = 1.225 | default = 0.0% | stranded = 11.4%
+  MPRE iter 12: |ΔQ_{-i}| = 5.569 | default = 0.0% | stranded = 10.6%
+  MPRE iter 13: |ΔQ_{-i}| = 4.519 | default = 0.0% | stranded = 8.8%
+  MPRE iter 14: |ΔQ_{-i}| = 1.123 | default = 0.0% | stranded = 6.5%
+  MPRE iter 15: |ΔQ_{-i}| = 1.115 | default = 0.0% | stranded = 5.9%
+  MPRE iter 16: |ΔQ_{-i}| = 4.946 | default = 0.0% | stranded = 6.7%
+  MPRE iter 17: |ΔQ_{-i}| = 3.173 | default = 0.0% | stranded = 5.9%
+  MPRE iter 18: |ΔQ_{-i}| = 2.538 | default = 0.0% | stranded = 5.6%
+
+[tau=3] Backward-induction MPRE step...
+  MPRE iter 1: |ΔQ_{-i}| = 4.896 | default = 0.0% | stranded = 8.5%
+  MPRE iter 2: |ΔQ_{-i}| = 2.680 | default = 0.0% | stranded = 6.2%
+  MPRE iter 3: |ΔQ_{-i}| = 2.513 | default = 0.0% | stranded = 9.1%
+  MPRE iter 4: |ΔQ_{-i}| = 7.314 | default = 0.0% | stranded = 7.0%
+  MPRE iter 5: |ΔQ_{-i}| = 2.442 | default = 0.0% | stranded = 8.0%
+  MPRE iter 6: |ΔQ_{-i}| = 2.090 | default = 0.0% | stranded = 5.3%
+  MPRE iter 7: |ΔQ_{-i}| = 3.228 | default = 0.0% | stranded = 10.5%
+  MPRE iter 8: |ΔQ_{-i}| = 2.853 | default = 0.0% | stranded = 10.1%
+  MPRE iter 9: |ΔQ_{-i}| = 2.283 | default = 0.0% | stranded = 6.9%
+  MPRE iter 10: |ΔQ_{-i}| = 1.967 | default = 0.0% | stranded = 7.9%
+  MPRE iter 11: |ΔQ_{-i}| = 1.461 | default = 0.0% | stranded = 10.2%
+  MPRE iter 12: |ΔQ_{-i}| = 3.279 | default = 0.0% | stranded = 6.5%
+  MPRE iter 13: |ΔQ_{-i}| = 1.362 | default = 0.0% | stranded = 6.5%
+  MPRE iter 14: |ΔQ_{-i}| = 2.097 | default = 0.0% | stranded = 6.9%
+  MPRE iter 15: |ΔQ_{-i}| = 1.678 | default = 0.0% | stranded = 6.4%
+  MPRE iter 16: |ΔQ_{-i}| = 2.582 | default = 0.0% | stranded = 8.3%
+  MPRE iter 17: |ΔQ_{-i}| = 1.099 | default = 0.0% | stranded = 7.8%
+  MPRE iter 18: |ΔQ_{-i}| = 5.444 | default = 0.0% | stranded = 9.1%
+
+[tau=4] Backward-induction MPRE step...
+  MPRE iter 1: |ΔQ_{-i}| = 1.418 | default = 0.0% | stranded = 2.9%
+  MPRE iter 2: |ΔQ_{-i}| = 3.360 | default = 0.0% | stranded = 3.1%
+  MPRE iter 3: |ΔQ_{-i}| = 3.620 | default = 0.0% | stranded = 4.2%
+  MPRE iter 4: |ΔQ_{-i}| = 2.896 | default = 0.0% | stranded = 6.1%
+  MPRE iter 5: |ΔQ_{-i}| = 1.734 | default = 0.0% | stranded = 2.6%
+  MPRE iter 6: |ΔQ_{-i}| = 2.358 | default = 0.0% | stranded = 2.1%
+  MPRE iter 7: |ΔQ_{-i}| = 1.887 | default = 0.0% | stranded = 4.1%
+  MPRE iter 8: |ΔQ_{-i}| = 1.509 | default = 0.0% | stranded = 3.6%
+  MPRE iter 9: |ΔQ_{-i}| = 2.602 | default = 0.0% | stranded = 4.1%
+  MPRE iter 10: |ΔQ_{-i}| = 1.046 | default = 0.0% | stranded = 1.9%
+  MPRE iter 11: |ΔQ_{-i}| = 2.356 | default = 0.0% | stranded = 5.0%
+  MPRE iter 12: |ΔQ_{-i}| = 2.020 | default = 0.0% | stranded = 4.3%
+  MPRE iter 13: |ΔQ_{-i}| = 2.097 | default = 0.0% | stranded = 3.0%
+  MPRE iter 14: |ΔQ_{-i}| = 1.665 | default = 0.0% | stranded = 3.7%
+  MPRE iter 15: |ΔQ_{-i}| = 1.188 | default = 0.0% | stranded = 2.8%
+  MPRE iter 16: |ΔQ_{-i}| = 1.665 | default = 0.0% | stranded = 6.3%
+  MPRE iter 17: |ΔQ_{-i}| = 11.623 | default = 0.0% | stranded = 1.7%
+  MPRE iter 18: |ΔQ_{-i}| = 2.372 | default = 0.0% | stranded = 2.3%
+
+[tau=5] Backward-induction MPRE step...
+  MPRE iter 1: |ΔQ_{-i}| = 1.897 | default = 0.0% | stranded = 2.5%
+  MPRE iter 2: |ΔQ_{-i}| = 1.518 | default = 0.0% | stranded = 3.4%
+  MPRE iter 3: |ΔQ_{-i}| = 1.038 | default = 0.0% | stranded = 4.9%
+  MPRE iter 4: |ΔQ_{-i}| = 0.683 | default = 0.0% | stranded = 3.9%
+  MPRE iter 5: |ΔQ_{-i}| = 1.332 | default = 0.0% | stranded = 4.1%
+  MPRE iter 6: |ΔQ_{-i}| = 1.106 | default = 0.0% | stranded = 4.3%
+  MPRE iter 7: |ΔQ_{-i}| = 1.066 | default = 0.0% | stranded = 2.2%
+  MPRE iter 8: |ΔQ_{-i}| = 1.799 | default = 0.0% | stranded = 4.7%
+  MPRE iter 9: |ΔQ_{-i}| = 0.622 | default = 0.0% | stranded = 5.8%
+  MPRE iter 10: |ΔQ_{-i}| = 2.420 | default = 0.0% | stranded = 4.8%
+  MPRE iter 11: |ΔQ_{-i}| = 1.166 | default = 0.0% | stranded = 3.5%
+  MPRE iter 12: |ΔQ_{-i}| = 0.743 | default = 0.0% | stranded = 4.2%
+  MPRE iter 13: |ΔQ_{-i}| = 1.699 | default = 0.0% | stranded = 4.9%
+  MPRE iter 14: |ΔQ_{-i}| = 1.153 | default = 0.0% | stranded = 4.5%
+  MPRE iter 15: |ΔQ_{-i}| = 0.751 | default = 0.0% | stranded = 5.9%
+  MPRE iter 16: |ΔQ_{-i}| = 0.853 | default = 0.0% | stranded = 1.9%
+  MPRE iter 17: |ΔQ_{-i}| = 0.687 | default = 0.0% | stranded = 3.5%
+  MPRE iter 18: |ΔQ_{-i}| = 1.301 | default = 0.0% | stranded = 3.6%
+
+[tau=6] Backward-induction MPRE step...
+  MPRE iter 1: |ΔQ_{-i}| = 1.873 | default = 0.0% | stranded = 3.6%
+  MPRE iter 2: |ΔQ_{-i}| = 2.901 | default = 0.0% | stranded = 3.7%
+  MPRE iter 3: |ΔQ_{-i}| = 5.952 | default = 0.0% | stranded = 4.1%
+  MPRE iter 4: |ΔQ_{-i}| = 1.547 | default = 0.0% | stranded = 5.6%
+  MPRE iter 5: |ΔQ_{-i}| = 1.948 | default = 0.0% | stranded = 4.4%
+  MPRE iter 6: |ΔQ_{-i}| = 0.990 | default = 0.0% | stranded = 3.6%
+  MPRE iter 7: |ΔQ_{-i}| = 0.792 | default = 0.0% | stranded = 3.1%
+  MPRE iter 8: |ΔQ_{-i}| = 1.343 | default = 0.0% | stranded = 3.4%
+  MPRE iter 9: |ΔQ_{-i}| = 20.986 | default = 0.0% | stranded = 4.2%
+  MPRE iter 10: |ΔQ_{-i}| = 1.122 | default = 0.0% | stranded = 2.9%
+  MPRE iter 11: |ΔQ_{-i}| = 0.897 | default = 0.0% | stranded = 2.7%
+  MPRE iter 12: |ΔQ_{-i}| = 2.758 | default = 0.0% | stranded = 1.5%
+  MPRE iter 13: |ΔQ_{-i}| = 0.825 | default = 0.0% | stranded = 5.1%
+  MPRE iter 14: |ΔQ_{-i}| = 1.998 | default = 0.0% | stranded = 3.1%
+  MPRE iter 15: |ΔQ_{-i}| = 1.503 | default = 0.0% | stranded = 3.1%
+  MPRE iter 16: |ΔQ_{-i}| = 1.250 | default = 0.0% | stranded = 4.4%
+  MPRE iter 17: |ΔQ_{-i}| = 1.394 | default = 0.0% | stranded = 3.6%
+  MPRE iter 18: |ΔQ_{-i}| = 1.846 | default = 0.0% | stranded = 4.5%
+
+Completed backward induction in 713.9s
+
+ tau    Q_total   P_market  def_rate  stranded  converged
+news-1     23.246     60.510     0.00%     6.05%         no
+   0     14.964     36.528     9.38%    25.68%         no
+   1     31.378     58.883     0.00%     8.73%         no
+   2     27.195     59.720     0.00%     8.26%         no
+   3     28.804     59.398     0.00%     7.25%         no
+   4     24.668     60.225     0.00%     4.79%         no
+   5     26.763     59.806     0.00%     5.16%         no
+   6     27.205     59.718     0.00%     3.39%        yes
+
+Figures saved.
+
+Total wall time: 1379s
+Results -> /Users/tadhg/Documents/Projects/Primary/Academic /Stranded-Barrels/workspace/Stranded Barrels/data/calibrated_results.json
+RUN_COMPLETE

@@ -1,0 +1,134 @@
+{
+  "calibration": {
+    "mu_H": 4.176831388368306,
+    "mu_L": 3.6781480608866937,
+    "rho": 0.8043707157032085,
+    "sigma": 0.26565219106384436,
+    "pi_HL": 0.02587153799272464,
+    "pi_LH": 0.8363031636838825
+  },
+  "financing": {
+    "r": 0.05,
+    "theta": 0.65
+  },
+  "grid": {
+    "n_R": 14,
+    "n_K": 8,
+    "n_B": 28,
+    "n_z": 7,
+    "max_iter": 80,
+    "tol": 0.006
+  },
+  "config": {
+    "n_firms": 8,
+    "n_cost_types": 3,
+    "c1_std": 7.0,
+    "n_leverage_types": 2,
+    "simulation_paths": 24,
+    "horizon": 30,
+    "mpre_max_iter": 18,
+    "damping": 0.5,
+    "mpre_tol": 0.5,
+    "seed": 42
+  },
+  "cournot_bau": {
+    "default_rate": 0.0,
+    "cumulative_default_rate": 0.041666666666666664,
+    "mean_stranded_share": 0.03885460699923765,
+    "median_stranded_share": 0.0,
+    "iterations": 18,
+    "max_diff": 1.4841437685038394,
+    "converged": false,
+    "type_costs": [
+      3.0,
+      10.0,
+      17.0
+    ],
+    "Q_H": 20.683432615385197,
+    "Q_L": 0.0,
+    "P_H": 61.02237548165591,
+    "P_L": 39.57303930993035
+  },
+  "cournot_transition": {
+    "default_rate": 0.0,
+    "cumulative_default_rate": 0.036458333333333336,
+    "mean_stranded_share": 0.05794353116239633,
+    "median_stranded_share": 0.0,
+    "iterations": 18,
+    "max_diff": 2.821772535536491,
+    "converged": false,
+    "type_costs": [
+      3.0,
+      10.0,
+      17.0
+    ],
+    "Q_H": 30.970571819864663,
+    "Q_L": 5.7982756982944705,
+    "P_H": 58.964947640760016,
+    "P_L": 38.413384170271456
+  },
+  "anticipated_shock": {
+    "tau_bar": 6,
+    "Delta": 0.5,
+    "lender": "forward_looking",
+    "rows": [
+      {
+        "tau": "news-1",
+        "Q": 23.246033755164476,
+        "P": 60.50985525370005,
+        "default_rate": 0.0,
+        "stranded": 0.06053408144785948
+      },
+      {
+        "tau": 0,
+        "Q": 14.964296803437989,
+        "P": 36.52810950329947,
+        "default_rate": 0.09375,
+        "stranded": 0.25681233194811837
+      },
+      {
+        "tau": 1,
+        "Q": 31.378267158177863,
+        "P": 58.88340857309737,
+        "default_rate": 0.0,
+        "stranded": 0.0873254946748598
+      },
+      {
+        "tau": 2,
+        "Q": 27.194557126350688,
+        "P": 59.72015057946281,
+        "default_rate": 0.0,
+        "stranded": 0.08257270447039745
+      },
+      {
+        "tau": 3,
+        "Q": 28.804213604541832,
+        "P": 59.39821928382458,
+        "default_rate": 0.0,
+        "stranded": 0.0725143616982609
+      },
+      {
+        "tau": 4,
+        "Q": 24.667979632115856,
+        "P": 60.22546607830977,
+        "default_rate": 0.0,
+        "stranded": 0.047854199599693094
+      },
+      {
+        "tau": 5,
+        "Q": 26.7631520511157,
+        "P": 59.8064315945098,
+        "default_rate": 0.0,
+        "stranded": 0.05161507310013994
+      },
+      {
+        "tau": 6,
+        "Q": 27.204977473073818,
+        "P": 59.71806651011818,
+        "default_rate": 0.0,
+        "stranded": 0.03385707755435651
+      }
+    ]
+  },
+  "elapsed_sec": 1379.2184889316559
+}

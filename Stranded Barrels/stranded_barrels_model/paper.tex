@@ -1,0 +1,1405 @@
+\documentclass[12pt]{article}
+
+% ──────────────────────────────────────────────────────────────
+% Packages
+% ──────────────────────────────────────────────────────────────
+\usepackage{geometry}
+\usepackage{setspace}
+\usepackage{amsmath, amsthm, amssymb, amsfonts}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage[utf8]{inputenc}
+\usepackage[english]{babel}
+\usepackage{hyperref}
+\usepackage{booktabs}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{enumitem}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{listings}
+
+% ──────────────────────────────────────────────────────────────
+% Code Listings Configuration
+% ──────────────────────────────────────────────────────────────
+\lstset{
+    language=Python,
+    basicstyle=\small\ttfamily,
+    commentstyle=\color{OliveGreen},
+    keywordstyle=\color{blue}\bfseries,
+    stringstyle=\color{BrickRed},
+    numberstyle=\tiny\color{gray},
+    numbers=left,
+    stepnumber=1,
+    showstringspaces=false,
+    tabsize=4,
+    breaklines=true,
+    frame=single,
+    backgroundcolor=\color{gray!5},
+    captionpos=b,
+    columns=flexible,
+    morekeywords={dataclass, property, Tuple, List, Optional}
+}
+
+% ──────────────────────────────────────────────────────────────
+% Theorem Environments
+% ──────────────────────────────────────────────────────────────
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{assumption}[theorem]{Assumption}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newenvironment{tcolorbox}[1][]{\begin{quote}\small\noindent}{\end{quote}}
+
+% Lightweight pseudocode environments, avoiding extra LaTeX package dependencies.
+\newenvironment{algorithm}[1][htb]{\begin{figure}[#1]\centering}{\end{figure}}
+\newenvironment{algorithmic}[1][1]{\begin{enumerate}[leftmargin=*, label=\arabic*.]}{\end{enumerate}}
+\newcommand{\State}{\item}
+\newcommand{\For}[1]{\item \textbf{for} #1}
+\newcommand{\EndFor}{}
+\newcommand{\If}[1]{\item \textbf{if} #1}
+\newcommand{\EndIf}{}
+
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Stranded Barrels and Levered Default}
+\fancyhead[R]{\small\textcolor{gray}{June 2026}}
+\fancyfoot[C]{\thepage}
+\fancyfoot[R]{\small\textcolor{gray}{Calibrated version}}
+\renewcommand{\headrulewidth}{0.4pt}
+
+% ──────────────────────────────────────────────────────────────
+% Formatting
+% ──────────────────────────────────────────────────────────────
+\setstretch{1.15}
+\geometry{margin=1in, headheight=14pt, headsep=25pt, footskip=30pt}
+\hypersetup{colorlinks=true, linkcolor=blue!70!black, citecolor=blue!70!black, urlcolor=blue!70!black}
+
+\newcommand{\HRule}[1]{\rule{\linewidth}{#1}}
+
+\begin{document}
+
+\title{
+  \normalsize \textsc{Research Paper}
+  \rule{\linewidth}{2.5pt} \\
+  \LARGE \textbf{\uppercase{Stranded Barrels and Levered Default:\\
+        A Dynamic Model of Oil Extraction\\
+        Under Regime-Switching Price Risk}} \\
+  \rule{\linewidth}{2.5pt} \\
+  \vspace{0.5cm}
+  \LARGE{Borrowing Base Constraints, Margin-Call Dynamics,\\and Anonymous-Firm Cournot Equilibrium} \vspace{9.0cm}
+}
+
+\author{\textbf{Tadhg Taylor-McGreal}\\[0.2cm]}
+\date{June 2026}
+
+\maketitle
+
+\vfill
+\newpage
+
+
+% ──────────────────────────────────────────────────────────────
+% ABSTRACT
+% ──────────────────────────────────────────────────────────────
+\begin{abstract}
+\noindent
+How much of the world's proven oil will end up \emph{stranded}, left in the ground by default rather than by anyone's design, when the energy transition arrives? The carbon-budget literature answers one version of this question, counting the reserves a planner would have to forbid. We ask a version that matters more for financial stability: how many barrels a levered, decentralized industry would simply walk away from. Our answer turns less on geology or regulation than on the contract that finances extraction. We build a dynamic model in which stranding emerges as an equilibrium outcome of that contract, where a levered producer faces regime-switching price risk and reserve-based lending and chooses extraction, investment, and default against a borrowing base tied to the spot value of its own reserves.
+We model the oil price intercept as a regime-switching AR(1) process, the Markov-switching-in-mean specification of Hamilton, and estimate it by maximum likelihood on real monthly WTI crude over $1990$--$2025$. The estimates discipline the price level, the persistence of shocks, and the cyclical hazard of entering the low-price state. They also reveal something the literature has tended to assume away: episodes in the low-price regime are short-lived, and the sample contains no permanent energy transition at all. We therefore treat the permanence of the transition as the central counterfactual. The low-regime exit hazard $\pi_{LH}$ becomes the policy lever, collapsed toward zero to represent a credible structural demand decline, while every other price parameter stays anchored to the data.
+The firm finances operations through reserve-based lending subject to a collateral constraint $B_{t+1} \leq \theta P_t R_{t+1}$, creating a \emph{margin-call dynamic}: when prices fall permanently, the borrowing base contracts and cash flows decline simultaneously, forcing default even on otherwise solvent firms.
+We solve the firm's Bellman equation via value function iteration over a five-dimensional state space $(R, K, B, s, z)$ and characterize the optimal extraction, investment, and default policies.
+The single-firm model is extended to an anonymous-firm Cournot equilibrium via a mean-field fixed-point iteration (Markov Perfect Rational Expectations equilibrium), in which heterogeneous firms choose extraction quantities against an expected aggregate rivals' output schedule.
+Under the data-anchored calibration, financial stranding is modest in a business-as-usual industry exposed only to cyclical price risk. Mean stranded shares sit near $5\%$ and cumulative default near $3$--$4\%$, concentrated in the high-cost, high-leverage tail of the supply curve. Making the historically transient low-price regime near-absorbing raises stranding only moderately at the estimated low price. A credible announced demand decline is what changes the industry sharply: in the anticipated-shock experiment the industry-mean stranded share rises from $4.2\%$ before the announcement to $44.3\%$ at the demand wall, with cumulative default reaching $30.7\%$. Firms race to extract and deleverage during the countdown, so the wave of defaults arrives with the transition itself rather than at the announcement.
+We provide a complete open-source Python implementation for solving, simulating, and visualizing the model.
+\end{abstract}
+
+\newpage
+\tableofcontents
+\newpage
+
+% ==============================================================
+% 1. INTRODUCTION
+% ==============================================================
+\section{Introduction}
+
+\subsection{The Stranded Assets Problem}
+
+Few phrases have done more to shape the financial politics of climate change than ``stranded assets,'' and few have been left so economically underspecified. The Carbon Tracker Initiative and the International Energy Agency have established, with considerable authority, that honouring the Paris targets requires the large majority of proven fossil-fuel reserves to remain in the ground: on the order of two-thirds under a $1.5^\circ$C budget \cite{carbontracker2013}, and no new fields beyond those already sanctioned under the IEA's Net Zero pathway \cite{iea2021}. These are indispensable accounting exercises. They are also, in a precise sense, the wrong object for a financial economist. They describe the reserves a benevolent planner would \emph{choose} to leave unburned to respect a carbon constraint. They say nothing about the reserves a decentralized, indebted, profit-seeking industry would actually \emph{abandon}, and nothing about the balance-sheet mechanics by which a single barrel travels from ``proven'' on an engineering report to ``written off'' in a bankruptcy filing.
+
+This paper takes that second object seriously, and argues that it is the one that matters for financial stability. Its premise is that stranding, as firms and their lenders actually experience it, is less a matter of geology or even of policy than an \emph{equilibrium outcome of a debt contract}. Oil and gas extraction is among the most capital-intensive and most heavily levered activities in the economy, and the dominant financing instrument for independent producers, reserve-based lending (RBL), ties a firm's borrowing capacity mechanically to the appraised present value of its proven reserves \cite{esty2004}. That single contractual feature is enough to make stranding endogenous. When the oil price falls, two things happen at once: operating cash flow contracts, \emph{and} the collateral value against which the firm carries its debt is re-marked downward. The borrowing base shrinks at the very moment the firm most needs to draw on it. We call this the \emph{double hit}, and its consequence is the paradox at the heart of the paper. A firm can be pushed into default, and can leave behind reserves that are physically present and, at prevailing prices, profitable to lift, simply because the loan written against those reserves can no longer be rolled. The oil has not moved, and no law forbids lifting it.
+
+\subsection{The Permanence Channel}
+
+Not every price decline strands a barrel. What matters is whether the fall is \emph{transitory}, a cyclical downturn or a passing glut, or \emph{permanent}. A transitory shock, however violent, is survivable, because lenders expect recovery and will bridge the firm across the trough; the collapses of 2015--16 and 2020, severe as they were, were of this kind. A permanent shift is a different matter. Once a lender concludes that the collateral behind its loan, oil valued at today's spot price, will never again be worth what it was, it has little choice but to cut the borrowing base immediately. The firm, hit at the same time by lower cash flow, cannot meet the resulting margin call. What turns a price decline into a default is its permanence, far more than its depth.
+
+This is why the price process at the centre of the model is regime-switching rather than mean-reverting. A mean-reverting process assumes its own recovery; under it the energy transition would be merely another trough, and stranding could not arise in equilibrium at all. A two-state Markov chain instead admits a low-price regime from which return is not guaranteed. It also imposes a discipline that the rest of the stranded-assets literature has been able to sidestep: one cannot estimate a permanent transition from a sample that does not contain one. The historical oil price, which we take to the data in Section~\ref{sec:price_estimation}, reveals the level, the persistence, and the cyclical frequency of low-price episodes. It cannot, even in principle, reveal the probability that the \emph{next} low-price episode is the last one, because no such episode has yet occurred. We therefore draw a clear line between what is estimated and what is assumed. The price levels, the transitory dynamics, and the cyclical hazard of entering the low state are disciplined by maximum likelihood. The \emph{permanence} of the transition is a single, transparent counterfactual, the low-regime exit hazard $\pi_{LH}$, varied in the open rather than buried inside a convenient functional form. The contribution is to make that assumption visible, and then to measure how much of the result rests on it.
+
+\subsection{Contributions and Organization}
+
+This paper makes the following contributions:
+
+\begin{enumerate}[leftmargin=*, label=(\roman*)]
+    \item \textbf{Dynamic Model with Financial Frictions:} We formulate and solve a dynamic stochastic optimization problem for a levered oil producer with endogenous extraction, investment, and default decisions, subject to reserve-based lending constraints and regime-switching price risk (Sections~\ref{sec:model}--\ref{sec:bellman}).
+
+    \item \textbf{Margin-Call Mechanism:} We formalize the ``double hit'' mechanism, the simultaneous contraction of collateral and cash flow, and derive the \emph{rollover gap} condition that determines default feasibility (Section~\ref{sec:financing}).
+
+    \item \textbf{Cournot Equilibrium Extension:} We extend the single-firm problem to an anonymous-firm Cournot equilibrium using a mean-field / Markov Perfect Rational Expectations (MPRE) approach, capturing industry-level feedback between aggregate output, market price, and individual firm decisions (Section~\ref{sec:cournot}).
+
+    \item \textbf{Data-Anchored Calibration:} We estimate the regime-switching price process by maximum likelihood on real WTI crude ($1990$--$2025$) and show that the data identify the price level, persistence, and cyclical transition hazard, while the \emph{permanence} of the energy transition remains a counterfactual, captured by the low-regime exit hazard $\pi_{LH}$, that the historical sample cannot identify (Section~\ref{sec:price_estimation}).
+
+    \item \textbf{Quantitative Results:} We provide calibrated simulation results showing default rates, stranded reserve distributions, event studies around regime shifts, and sensitivity analyses across key parameters (Section~\ref{sec:results}).
+
+    \item \textbf{Open-Source Implementation:} The complete model, comprising the solver, simulator, and visualization suite, is implemented in Python and released as open-source software (Section~\ref{sec:computation} and Appendix~\ref{app:code}).
+\end{enumerate}
+
+% ==============================================================
+% 2. MODEL ENVIRONMENT
+% ==============================================================
+\section{Model Environment}\label{sec:model}
+
+\subsection{Overview}
+
+Time is discrete, indexed by $t = 0, 1, 2, \ldots$.
+A single firm (or, in the Cournot extension, each of $N$ firms) owns a depletable stock of underground oil reserves $R_t$, operates extraction capital $K_t$, and carries debt $B_t$ subject to a collateral constraint.
+The firm chooses extraction $q_t$, investment $I_t$, and whether to continue operating or default in each period.
+
+The state vector of the firm is:
+\[
+    x_t = (R_t, K_t, B_t, s_t, z_t),
+\]
+where $s_t \in \{H, L\}$ is the price regime and $z_t$ is the transitory price component.
+
+\subsection{Assumptions}\label{sec:assumptions}
+
+\begin{assumption}[Regime-Switching Price Process]\label{ass:price}
+    The log price intercept follows:
+    \[
+        \log \bar{P}_t = \mu_{s_t} + z_t, \qquad z_t = \rho z_{t-1} + \varepsilon_t, \quad \varepsilon_t \sim \mathcal{N}(0, \sigma^2),
+    \]
+    where $s_t \in \{H, L\}$ evolves according to a two-state Markov chain with transition matrix
+    \[
+        \Pi = \begin{pmatrix} 1 - \pi_{HL} & \pi_{HL} \\ \pi_{LH} & 1 - \pi_{LH} \end{pmatrix}.
+    \]
+    The regime means satisfy $\mu_H > \mu_L$. The transition probabilities are estimated from data (Section~\ref{sec:price_estimation}); the energy-transition scenario specializes the low regime to be near-absorbing, $\pi_{LH} \to 0$, while the estimated (business-as-usual) process leaves it transient.
+\end{assumption}
+
+\begin{assumption}[Cournot-Style Residual Demand]\label{ass:demand}
+    The firm faces a downward-sloping residual demand curve.
+    The realized price after extraction choice $q$ is:
+    \[
+        P(q) = \max\!\left(\underline{P},\; \bar{P}_t - \lambda q\right),
+    \]
+    where $\lambda \geq 0$ is the inverse demand slope and $\underline{P} > 0$ is a price floor.
+    Revenue is $P(q) \cdot q$.
+\end{assumption}
+
+\begin{assumption}[Convex Extraction Cost with Fixed Component]\label{ass:cost}
+    The extraction cost function is:
+    \[
+        C(q, K) = c_1 q + \frac{c_2}{2} \cdot \frac{q^2}{K + \kappa_0} + \phi \cdot \mathbf{1}\{q > 0\},
+    \]
+    where $c_1$ is the baseline lifting cost, $c_2$ governs convexity (higher extraction intensity is costlier), $\kappa_0$ prevents division by zero, and $\phi$ is the fixed operating cost that creates a shutdown threshold.
+\end{assumption}
+
+\begin{assumption}[Physical Capacity Constraint]\label{ass:capacity}
+    Extraction is bounded by installed capacity:
+    \[
+        0 \leq q_t \leq \min(R_t,\; \nu K_t),
+    \]
+    where $\nu$ is the capacity utilization parameter.
+\end{assumption}
+
+\begin{assumption}[Reserve and Capital Dynamics]\label{ass:dynamics}
+    Reserves deplete according to extraction:
+    \[
+        R_{t+1} = R_t - q_t.
+    \]
+    Capital evolves with depreciation and investment:
+    \[
+        K_{t+1} = (1 - \delta) K_t + I_t, \qquad I_t \geq 0,
+    \]
+    with convex adjustment cost $\Psi(I) = (\psi/2) I^2$.
+\end{assumption}
+
+\begin{assumption}[Reserve-Based Lending]\label{ass:rbl}
+    Debt evolves according to the budget identity:
+    \[
+        B_{t+1} = (1 + r) B_t - CF_t,
+    \]
+    where $CF_t = P(q_t) q_t - C(q_t, K_t) - \Psi(I_t)$ is operating cash flow.
+    Debt is subject to the borrowing base constraint:
+    \[
+        B_{t+1} \leq \theta \cdot P(q_t) \cdot R_{t+1},
+    \]
+    where $\theta \in (0, 1)$ is the borrowing base haircut.
+\end{assumption}
+
+\begin{assumption}[Non-Preemptive Default]\label{ass:default}
+    Default occurs when no feasible action pair $(q, I)$ simultaneously satisfies the budget identity, the borrowing base constraint, and the non-negativity constraints.
+    Upon default, the firm receives terminal value $V_{\text{def}} = -\Omega$, where $\Omega > 0$ is the bankruptcy cost.
+\end{assumption}
+
+% ==============================================================
+% 3. THE PRICE PROCESS
+% ==============================================================
+\section{The Price Process}\label{sec:price}
+
+\subsection{Regime-Switching Specification}
+
+The price intercept process in Assumption~\ref{ass:price} captures two essential features of oil price dynamics.
+First, the AR(1) transitory component $z_t$ generates the persistent but mean-reverting fluctuations characteristic of commodity price cycles.
+Second, the regime switch from $H$ to $L$ represents a structural break: a permanent demand destruction event such as widespread adoption of electric vehicles, stringent carbon pricing, or a coordinated policy shift away from fossil fuels.
+
+\begin{definition}[Price Intercept]\label{def:price}
+    For regime $s \in \{H, L\}$ and transitory state $z$, the residual-demand intercept is:
+    \[
+        \bar{P}(s, z) = \exp(\mu_s + z).
+    \]
+\end{definition}
+
+The parameters of this process are not chosen freely: they are estimated from data
+(Section~\ref{sec:price_estimation}). The remainder of this subsection states the
+calibration that the structural model conditions on.
+
+\subsection{Maximum-Likelihood Estimation of the Price Process}\label{sec:price_estimation}
+
+The specification in Assumption~\ref{ass:price}, a regime-switching intercept
+$\mu_{s_t}$ with a common AR(1) deviation $z_t$, is exactly Hamilton's
+\cite{hamilton1989} Markov-switching-in-mean autoregression. We estimate it by
+maximum likelihood (the Hamilton filter, EM-initialized) on \emph{real} monthly
+West Texas Intermediate (WTI) crude, $1990$--$2025$. Nominal WTI (FRED series
+\texttt{MCOILWTICO}) is deflated by the CPI-U (\texttt{CPIAUCSL}) to constant 2025
+dollars, giving $431$ monthly observations.
+
+\begin{table}[htb]
+\centering
+\caption{Estimated regime-switching AR(1) price process. Monthly estimates from
+maximum likelihood on real WTI (1990--2025); annual figures are the exact
+12-step time-aggregation used at the model frequency.}
+\label{tab:price_estimates}
+\begin{tabular}{lccl}
+    \toprule
+    \textbf{Parameter} & \textbf{Monthly} & \textbf{Annual (model)} & \textbf{Interpretation} \\
+    \midrule
+    $\mu_H$ & $4.18$ & $4.18$ & high-regime mean, $\bar P_H \approx \$65$/bbl (real) \\
+    $\mu_L$ & $3.68$ & $3.68$ & low-regime mean, $\bar P_L \approx \$40$/bbl (real) \\
+    $\rho$ & $0.982$ & $0.804$ & transitory persistence \\
+    $\sigma$ & $0.084$ & $0.266$ & innovation std.\ dev.\ \\
+    $\pi_{HL}$ & $0.0046$ & $0.026$ & $H\!\to\!L$ hazard \\
+    $\pi_{LH}$ & $0.148$ & $0.836$ & $L\!\to\!H$ hazard (\emph{data}) \\
+    \bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[htb]
+    \centering
+    \includegraphics[width=\linewidth]{../figures/calibration_wti_regimes.pdf}
+    \caption{Markov-switching AR(1) calibration of real WTI, 1990--2025. Top: real
+    WTI (2025 \$/bbl) with the estimated regime means $\bar P_H \approx \$65$ and
+    $\bar P_L \approx \$40$; shaded bands mark months the smoother assigns to the
+    low regime. Bottom: smoothed probability of the low regime, which fires only
+    at the 1990 and 2020 collapses, an indication that the historical low state is
+    short-lived rather than permanent.}
+    \label{fig:calibration}
+\end{figure}
+
+The estimates carry a sharp and, for this paper, central message.
+\begin{enumerate}[leftmargin=*, label=(\roman*)]
+    \item \textbf{The level and persistence of the price process are well identified.}
+    The high regime ($\bar P_H \approx \$65$) is the modal state; the
+    $H\!\to\!L$ hazard at annual frequency is $\pi_{HL}\approx 0.026$, almost
+    exactly the $2\%$ value assumed in earlier drafts. The data thus
+    \emph{validate} the calibration of the transition \emph{into} the low-price
+    state.
+    \item \textbf{The historical low regime is short-lived.} The
+    estimated exit hazard $\pi_{LH}\approx 0.84$ per year implies an expected
+    low-regime spell of barely over a year, and the smoothed regime probabilities
+    fire only at the 1990 and 2020 price collapses. This is exactly what one
+    should expect, since the 1990--2025 sample contains no permanent energy
+    transition. A near-absorbing low regime cannot be estimated from data that
+    do not contain one.
+\end{enumerate}
+
+This motivates a clean separation between what is \emph{estimated} and what is a
+\emph{scenario}. The data discipline the price levels $(\mu_H,\mu_L)$, the
+transitory dynamics $(\rho,\sigma)$, and the cyclical entry hazard $\pi_{HL}$.
+The \emph{permanence} of the transition, the object at the heart of the stranded-assets
+thesis, is the counterfactual parameter $\pi_{LH}$. Setting
+$\pi_{LH}$ to its data value ($0.84$) yields a business-as-usual industry exposed
+only to cyclical price risk; collapsing $\pi_{LH}\to 0$ makes the low regime
+near-absorbing and represents a credible, permanent energy transition. The
+quantitative experiments in Section~\ref{sec:results} vary exactly this lever,
+holding the data-anchored parameters fixed.
+
+\subsection{Discretization via Rouwenhorst Method}
+
+The continuous AR(1) process for $z_t$ is discretized using the Rouwenhorst method \cite{rouwenhorst1995}, which provides an excellent approximation for highly persistent processes.
+
+\begin{definition}[Rouwenhorst Grid]\label{def:rouwenhorst}
+    For $n_z$ grid points, persistence $\rho$, and innovation variance $\sigma^2$, the Rouwenhorst method produces:
+    \begin{itemize}[leftmargin=*]
+        \item A grid $\{z_1, \ldots, z_{n_z}\}$ with bounds $\pm\sqrt{n_z - 1} \cdot \sigma_z$, where $\sigma_z = \sigma / \sqrt{1 - \rho^2}$ is the unconditional standard deviation.
+        \item A transition matrix $\Pi^z \in \mathbb{R}^{n_z \times n_z}$ constructed recursively from the base case
+        \[
+            \Pi^z_2 = \begin{pmatrix} p & 1-p \\ 1-p & p \end{pmatrix}, \quad p = \frac{1 + \rho}{2}.
+        \]
+    \end{itemize}
+\end{definition}
+
+The joint transition probability from state $(s, z_i)$ to $(s', z_j)$ is:
+\[
+    \Pr\!\left(s_{t+1} = s',\; z_{t+1} = z_j \;\middle|\; s_t = s,\; z_t = z_i\right) = \Pi_{s,s'} \cdot \Pi^z_{i,j},
+\]
+exploiting the independence of regime and transitory transitions.
+
+\subsection{Stationary Distribution and Price Statistics}
+
+\begin{proposition}[Stationary Regime Distribution]\label{prop:stationary}
+    The stationary distribution of the regime chain is:
+    \[
+        \pi_H = \frac{\pi_{LH}}{\pi_{HL} + \pi_{LH}}, \qquad \pi_L = \frac{\pi_{HL}}{\pi_{HL} + \pi_{LH}}.
+    \]
+    Under the \emph{estimated} (business-as-usual) calibration of
+    Table~\ref{tab:price_estimates}, $\pi_H = 0.97$ and $\pi_L = 0.03$: the
+    high-price regime is the long-run norm and low-price spells are rare and
+    short-lived, consistent with the historical record. Under the
+    energy-transition counterfactual ($\pi_{LH}\to 0$) the low regime becomes
+    absorbing and $\pi_L \to 1$.
+\end{proposition}
+
+\begin{remark}
+    The contrast between the two calibrations is the model's central comparative
+    static. In the business-as-usual economy a firm in the high regime faces a
+    $\approx 2.6\%$ annual hazard of entering the low-price state but expects to
+    leave it within roughly a year, so price declines are survivable cyclical
+    events. In the transition counterfactual the same entry hazard now leads to
+    a near-absorbing low regime, converting an otherwise transitory decline into
+    the permanent collateral impairment that drives stranding.
+\end{remark}
+
+% ==============================================================
+% 4. TECHNOLOGY AND COSTS
+% ==============================================================
+\section{Technology and Costs}\label{sec:technology}
+
+\subsection{Cost Structure}
+
+The cost function in Assumption~\ref{ass:cost} generates three economically important features:
+
+\begin{enumerate}[leftmargin=*, label=(\alph*)]
+    \item \textbf{Shutdown threshold:} The fixed cost $\phi$ creates a price below which the firm optimally shuts down.
+    The firm operates only if operating profit at the optimal $q$ exceeds zero:
+    \[
+        \Pi^*(P, K) = \max_q \left[P(q) \cdot q - C(q, K)\right] > 0.
+    \]
+
+    \item \textbf{Decreasing returns to extraction intensity:} The convex term $c_2 q^2 / (2(K + \kappa_0))$ ensures that marginal extraction cost rises with the extraction rate, penalizing aggressive depletion.
+
+    \item \textbf{Capital--cost complementarity:} Higher capacity $K$ reduces the marginal cost of extraction at any given rate, creating a motive for investment.
+\end{enumerate}
+
+\begin{proposition}[Shutdown Price]\label{prop:shutdown}
+    For a firm with capital $K$, the shutdown price, below which the firm optimally produces nothing, is:
+    \[
+        P_{\text{shut}}(K) = c_1 + 2\sqrt{\alpha \cdot \phi},
+    \]
+    where $\alpha = \lambda + c_2 / (2(K + \kappa_0))$ combines the inverse demand slope and the convex cost curvature.
+\end{proposition}
+
+\begin{proof}
+    The optimal positive extraction solves $MR(q) = MC(q)$, giving $q^* = (P - c_1) / (2\alpha)$.
+    Operating profit at $q^*$ is $(P - c_1)^2 / (4\alpha) - \phi$.
+    Setting this equal to zero and solving for $P$ yields $P_{\text{shut}}$.
+\end{proof}
+
+\subsection{Unconstrained Optimal Extraction}
+
+Ignoring financing constraints and reserve depletion, the firm's static extraction decision equates marginal revenue to marginal cost:
+\[
+    MR(q) = \bar{P} - 2\lambda q = c_1 + \frac{c_2 q}{K + \kappa_0} = MC(q).
+\]
+Solving:
+\begin{equation}\label{eq:q_star}
+    q^*(\bar{P}, K) = \frac{\bar{P} - c_1}{2\lambda + c_2/(K + \kappa_0)},
+\end{equation}
+clipped to the feasible set $[0, \min(R, \nu K)]$.
+
+% ==============================================================
+% 5. FINANCING AND DEFAULT
+% ==============================================================
+\section{Financing and the Margin-Call Dynamic}\label{sec:financing}
+
+\subsection{Reserve-Based Lending}
+
+Reserve-based lending is the standard credit facility for independent oil and gas producers.
+The borrowing base is redetermined periodically (typically semi-annually) based on the present value of the firm's proven reserves at current commodity prices.
+We model this as a contemporaneous constraint:
+\[
+    B_{t+1} \leq \theta \cdot P(q_t) \cdot (R_t - q_t),
+\]
+where $\theta \in (0, 1)$ represents the haircut that lenders apply to the raw collateral value.
+
+\begin{remark}
+    The borrowing base depends on the \emph{realized} price $P(q_t)$, not just the exogenous intercept $\bar{P}_t$.
+    This creates an additional feedback: a firm that floods the market with extraction to service debt actually \emph{reduces} its borrowing capacity through price impact, making the financing constraint self-reinforcing.
+\end{remark}
+
+\subsection{The Rollover Gap}
+
+\begin{definition}[Rollover Gap]\label{def:gap}
+    The rollover gap for action pair $(q, I)$ at state $(B, P, R, K)$ is:
+    \[
+        \Gamma(q, I) = (1 + r) B - \theta \cdot P(q) \cdot (R - q) - \left[P(q) \cdot q - C(q, K) - \Psi(I)\right].
+    \]
+    The firm can continue if and only if there exists $(q, I)$ with $\Gamma(q, I) \leq 0$.
+\end{definition}
+
+The rollover gap decomposes the firm's financing requirement into three components:
+\begin{enumerate}[leftmargin=*, label=(\roman*)]
+    \item $(1 + r) B$: the maturing debt obligation.
+    \item $\theta P(q)(R - q)$: the new borrowing capacity (collateral value of remaining reserves).
+    \item $P(q) q - C(q, K) - \Psi(I)$: operating cash flow available for debt service.
+\end{enumerate}
+
+\begin{theorem}[Default Condition]\label{thm:default}
+    The firm is forced into default if and only if:
+    \[
+        \min_{q \in [0, \min(R, \nu K)],\; I \geq 0} \Gamma(q, I) > 0.
+    \]
+    That is, no feasible extraction--investment pair can generate sufficient cash flow and collateral to roll over the outstanding debt.
+\end{theorem}
+
+\subsection{The Double Hit: Why Permanence Causes Default}
+
+The margin-call mechanism operates through two simultaneous channels when the price regime shifts from $H$ to $L$:
+
+\begin{tcolorbox}[colback=yellow!5!white, colframe=orange!70!black, title=\textbf{The Double Hit}]
+\textbf{Channel 1, Collateral Contraction.} The borrowing base $\theta P R$ falls because $P$ falls.
+Lenders recognize that the collateral backing their loans is permanently impaired and must cut the borrowing base immediately.
+
+\textbf{Channel 2, Cash Flow Contraction.} Operating profit $P q - C(q, K)$ falls because both $P$ and $q^*(P, K)$ fall.
+The firm cannot generate sufficient cash to repay the margin call from Channel 1.
+
+\textbf{Self-reinforcing feedback:} Attempting to extract aggressively to raise cash ($q \uparrow$) drives $P(q)$ down further, \emph{reducing} both revenue and collateral.
+\end{tcolorbox}
+
+\begin{proposition}[Transitory vs.\ Permanent Shocks]\label{prop:permanence}
+    Consider a firm with state $(B, R, K)$ that is solvent at price $\bar{P}_H$ but faces a price decline to $\bar{P}_L < \bar{P}_H$.
+    \begin{itemize}[leftmargin=*]
+        \item \textbf{Transitory shock:} If lenders expect $\bar{P}$ to recover (i.e., they believe the firm is in regime $H$ with a negative transitory shock), they are willing to extend the borrowing base based on expected future recovery.
+        The firm survives.
+        \item \textbf{Permanent shock:} If lenders recognize a regime shift to $L$ (with $\pi_{LH} \approx 0$), the borrowing base must be cut to $\theta \bar{P}_L R$.
+        If $(1 + r)B > \theta \bar{P}_L R + CF(\bar{P}_L)$, default is forced.
+    \end{itemize}
+\end{proposition}
+
+This is the core economic insight of the model: \emph{the energy transition strands barrels through a financial channel rather than a physical one.}
+Reserves that are perfectly extractable at $\bar{P}_L$ become unrecoverable because the firm defaults before it can extract them.
+
+% ==============================================================
+% 6. THE BELLMAN EQUATION
+% ==============================================================
+\section{Dynamic Optimization}\label{sec:bellman}
+
+\subsection{Value Function}
+
+The firm maximizes the expected present value of dividends (cash flows net of debt service) subject to the constraints in Section~\ref{sec:assumptions}.
+At each state $x_t = (R_t, K_t, B_t, s_t, z_t)$, the firm chooses between continuation and default:
+
+\begin{definition}[Bellman Equation]\label{def:bellman}
+    \begin{equation}\label{eq:bellman}
+        V(x_t) = \max\!\left\{V_{\text{cont}}(x_t),\; V_{\text{def}}\right\},
+    \end{equation}
+    where $V_{\text{def}} = -\Omega$ and
+    \begin{equation}\label{eq:continuation}
+        V_{\text{cont}}(x_t) = \max_{q_t, I_t} \left\{d_t + \beta \cdot \mathbb{E}\!\left[V(x_{t+1}) \;\middle|\; x_t, q_t, I_t\right]\right\},
+    \end{equation}
+    subject to:
+    \begin{align}
+        & 0 \leq q_t \leq \min(R_t, \nu K_t), \quad I_t \geq 0, \label{eq:feas_q} \\
+        & R_{t+1} = R_t - q_t, \label{eq:law_R} \\
+        & K_{t+1} = (1 - \delta) K_t + I_t, \label{eq:law_K} \\
+        & B_{t+1} = (1 + r) B_t - CF_t, \label{eq:law_B} \\
+        & B_{t+1} \leq \theta \cdot P(q_t) \cdot R_{t+1}, \label{eq:bb} \\
+        & d_t = \max(0, -B_{t+1}). \label{eq:dividend}
+    \end{align}
+\end{definition}
+
+The dividend $d_t = \max(0, -B_{t+1})$ captures the case where the firm generates sufficient cash flow to both service debt and distribute to equity holders: $B_{t+1} < 0$ corresponds to net lending, with the surplus swept to equity and the debt state floored at zero. While the firm carries positive debt the per-period equity payoff is zero and all value accrues through the continuation term, so the program values levered equity as the present value of the terminal net-worth distribution.
+
+\begin{remark}[Non-preemptive default]\label{rem:nonpreempt}
+    Consistent with Assumption~\ref{ass:default}, default in
+    \eqref{eq:bellman} is \emph{non-preemptive}: the outer maximum is resolved by
+    feasibility, not by an equity-value comparison. The firm continues
+    ($V(x_t)=V_{\text{cont}}(x_t)$) whenever the constraint set
+    \eqref{eq:feas_q}--\eqref{eq:bb} admits at least one action pair $(q_t,I_t)$,
+    and defaults ($V(x_t)=V_{\text{def}}=-\Omega$) only when no feasible pair
+    exists, that is, when the rollover gap of Theorem~\ref{thm:default} is strictly
+    positive for every admissible action. The firm does not strategically walk
+    away from a solvent yet low-value position; default is forced by the
+    borrowing-base constraint. This is the implemented decision rule.
+\end{remark}
+
+\subsection{State Space Discretization}
+
+The state space is discretized as follows:
+
+\begin{center}
+\begin{tabular}{lllll}
+    \toprule
+    \textbf{Variable} & \textbf{Symbol} & \textbf{Grid Points} & \textbf{Range} & \textbf{Grid Type} \\
+    \midrule
+    Reserves & $R$ & $n_R$ & $[0, R_{\max}]$ & Uniform \\
+    Capital & $K$ & $n_K$ & $[K_{\min}, K_{\max}]$ & Uniform \\
+    Debt & $B$ & $n_B$ & $[0, B_{\max}]$ & Clustered (distress) \\
+    Regime & $s$ & 2 & $\{H, L\}$ & Discrete \\
+    Transitory shock & $z$ & $n_z$ & Rouwenhorst & Rouwenhorst \\
+    \bottomrule
+\end{tabular}
+\end{center}
+
+The total state space has $n_R \times n_K \times n_B \times 2 \times n_z$ points.
+The core industry-equilibrium experiments of Section~\ref{sec:results} use a rich production grid of $n_R = 18$, $n_K = 10$, $n_B = 36$, $n_z = 9$ ($116{,}640$ total state points). The permanence and borrowing-base sweeps use a slightly coarser grid, $14 \times 8 \times 28 \times 2 \times 7$, to evaluate many counterfactuals at fixed computational cost. The single-firm policy functions can be resolved on a substantially finer grid (up to $80 \times 30 \times 100 \times 2 \times 11 \approx 5.3$ million states) when only one Bellman problem must be solved.
+
+The debt grid uses a non-uniform spacing that clusters more points in the distress region (high debt), where policy functions change rapidly:
+\[
+    B_i = B_{\min} + (B_{\max} - B_{\min}) \cdot \left(0.5 u_i + 0.5 u_i^{1.5}\right), \quad u_i = \frac{i}{n_B - 1}, \; i = 0, \ldots, n_B - 1.
+\]
+
+\subsection{Solution Method: Value Function Iteration}
+
+The Bellman equation~\eqref{eq:bellman} is solved by value function iteration (VFI).
+At each iteration, the expected continuation value is computed using precomputed joint transition weights.
+
+\begin{definition}[Joint Transition Weights]\label{def:weights}
+    For state $(s, z_i)$, define the joint weight vector $w_{s,i} \in \mathbb{R}^{2 n_z}$ by:
+    \[
+        w_{s,i}(s', j) = \Pi_{s,s'} \cdot \Pi^z_{i,j}, \quad s' \in \{H, L\},\; j = 1, \ldots, n_z.
+    \]
+    The expected continuation value at $(R', K', B')$ is:
+    \[
+        \mathbb{E}[V(R', K', B', s', z') \mid s, z_i] = \sum_{s'} \sum_j w_{s,i}(s', j) \cdot V(R', K', B', s', z_j).
+    \]
+\end{definition}
+
+By reshaping $V$ as an $(n_R \times n_K \times n_B) \times (2 n_z)$ matrix, the expectation reduces to a single matrix-vector multiply per $(R', K', B')$ query, eliminating the inner double loop over $(s', z')$.
+Interpolation between grid points for $(R', K', B')$ uses trilinear interpolation; because the next-state coordinates are fixed across iterations and lie inside the grid by construction, this is implemented as a compiled \texttt{scipy.ndimage.map\_coordinates} gather (Section~\ref{sec:computation}) rather than a per-iteration interpolant construction.
+
+\begin{algorithm}[htb]
+\caption{Value Function Iteration}\label{alg:vfi}
+\begin{algorithmic}[1]
+\State Initialize $V^{(0)}$ to liquidation value: $V^{(0)}(R, K, B, s, z) = \max(0, \theta \bar{P}(s, z) R - B)$
+\For{$k = 0, 1, 2, \ldots$}
+    \For{each $(s, z_i)$ \textbf{in parallel}}
+        \State Compute $EV(\cdot)$ by contracting $V^{(k)}$ with weights $w_{s,i}$
+        \State Build interpolator for $EV(R', K', B')$
+        \For{each $q_{\text{frac}} \in \{0, 0.05, \ldots, 1.0\}$}
+            \State Compute $q = q_{\text{frac}} \cdot \min(R, \nu K)$ for all $(R, K)$
+            \State Compute $CF(q, I)$, $B' = (1+r)B - CF$, $R' = R - q$, $K' = (1-\delta)K + I$
+            \State Check borrowing base: $B' \leq \theta P(q) R'$
+            \State Evaluate $d + \beta \cdot EV(R', K', B')$ for feasible actions
+        \EndFor
+        \State $V^{(k+1)}(\cdot, s, z_i) = \max\!\left\{\max_{q,I} [\cdot],\; -\Omega\right\}$
+    \EndFor
+    \If{$\|V^{(k+1)} - V^{(k)}\|_\infty < \texttt{tol}$}
+        \State \textbf{break}
+    \EndIf
+\EndFor
+\end{algorithmic}
+\end{algorithm}
+
+The outer loop over $(s, z_i)$ pairs is parallelized across CPU cores using a thread pool, as each slice is independent given the frozen value function $V^{(k)}$.
+
+\subsection{Policy Functions}
+
+Upon convergence, the VFI yields four policy functions:
+
+\begin{itemize}[leftmargin=*]
+    \item $q^*(R, K, B, s, z)$: optimal extraction rate.
+    \item $I^*(R, K, B, s, z)$: optimal investment rate.
+    \item $d^*(R, K, B, s, z) \in \{0, 1\}$: default indicator.
+    \item $\text{shut}^*(R, K, B, s, z) \in \{0, 1\}$: shutdown (zero extraction) indicator.
+\end{itemize}
+
+\begin{proposition}[Policy Monotonicity]\label{prop:policy_mono}
+    The default policy $d^*$ is weakly increasing in $B$ and weakly decreasing in $R$ and $\bar{P}$.
+    Intuitively, higher debt, lower reserves, and lower prices all push the firm toward default.
+\end{proposition}
+
+The monotonicity result is verified numerically on the calibrated grids and follows the comparative statics of the rollover gap in Definition~\ref{def:gap}: debt enters the gap positively, while reserves and price enter through both collateral and cash-flow capacity. A fully general lattice-theoretic proof would require additional restrictions on the interpolated continuation value, so the proposition should be read as a property of the implemented calibrated model rather than as a theorem for every admissible parameterization.
+
+% ==============================================================
+% 7. COURNOT EQUILIBRIUM
+% ==============================================================
+\section{Anonymous-Firm Cournot Equilibrium}\label{sec:cournot}
+
+\subsection{Motivation}
+
+The single-firm model treats the price intercept $\bar{P}$ as exogenous to the individual firm's extraction decision.
+This is appropriate for a small price-taking producer, but becomes problematic for industry-level analysis: if many firms simultaneously increase extraction in response to a price signal, the aggregate output depresses the market price, creating feedback.
+
+We extend the model to an anonymous-firm Cournot equilibrium in the spirit of Hopenhayn~\cite{hopenhayn1992} and Ericson and Pakes~\cite{ericson1995}, adapted to the exhaustible-resource setting.
+
+\subsection{Industry Structure}
+
+\begin{definition}[Anonymous-Firm Industry]\label{def:industry}
+    The industry consists of $N$ firms, each characterized by:
+    \begin{itemize}[leftmargin=*]
+        \item A cost type $\tau \in \{1, \ldots, T\}$, drawn i.i.d.\ from weights $(\omega_1, \ldots, \omega_T)$, determining the firm's baseline lifting cost $c_1^\tau$.
+        \item Initial conditions $(R_0, K_0, B_0)$ drawn independently from distributions calibrated to cross-sectional heterogeneity in the oil and gas sector.
+    \end{itemize}
+    Firms are \emph{anonymous}: they interact only through the aggregate output that determines the market price.
+\end{definition}
+
+\subsection{Markov Perfect Rational Expectations Equilibrium}
+
+Each firm solves its dynamic problem taking as given an expected rivals' output schedule $Q_{-i}(s, z)$, the total extraction by all other firms in each aggregate state $(s, z)$.
+The realized market price is:
+\[
+    P_{\text{market}} = \max\!\left(\underline{P},\; \bar{P}(s, z) - \lambda \cdot Q_{\text{total}}\right),
+\]
+where $Q_{\text{total}} = \sum_{i=1}^N q_i$.
+
+\begin{definition}[MPRE]\label{def:mpre}
+    A Markov Perfect Rational Expectations Equilibrium is a rivals' output schedule $Q_{-i}^*(s, z)$ such that when all firms of each type $\tau$ solve their Bellman equation~\eqref{eq:bellman} taking $Q_{-i}^*(s, z)$ as given, the resulting cross-sectional simulation produces aggregate rivals' output consistent with $Q_{-i}^*(s, z)$.
+\end{definition}
+
+\subsection{Fixed-Point Algorithm}
+
+The equilibrium is computed by iterating on the rivals' output mapping:
+
+\begin{algorithm}[htb]
+\caption{Anonymous-Firm Cournot MPRE}\label{alg:mpre}
+\begin{algorithmic}[1]
+\State \textbf{Initialize:} Compute static Cournot guess $Q_{-i}^{(0)}(s, z)$
+\For{$k = 0, 1, 2, \ldots$}
+    \For{each cost type $\tau$}
+        \State Solve Bellman equation with rival output $Q_{-i}^{(k)}$ shifting the price grid
+    \EndFor
+    \State Simulate $N$ heterogeneous firms over $T$ periods across $M$ sample paths
+    \State Compute realized rivals' output $Q_{-i}^{\text{new}}(s, z)$ from simulation
+    \State Damped update: $Q_{-i}^{(k+1)} = \gamma \cdot Q_{-i}^{\text{new}} + (1 - \gamma) \cdot Q_{-i}^{(k)}$
+    \If{$\|Q_{-i}^{(k+1)} - Q_{-i}^{(k)}\|_\infty < \texttt{tol}_{\text{MPRE}}$}
+        \State \textbf{break}
+    \EndIf
+\EndFor
+\end{algorithmic}
+\end{algorithm}
+
+The damping parameter $\gamma \in (0, 1)$ prevents oscillation in the fixed-point iteration.
+Each MPRE iteration requires solving $T$ Bellman problems (one per cost type), so the Cournot extension is computationally more demanding than the single-firm model.
+
+\subsection{Equilibrium Properties}
+
+\begin{proposition}[Price Depression Effect]\label{prop:price_depress}
+    In the Cournot equilibrium, the market price in each state $(s, z)$ is weakly lower than the exogenous intercept:
+    \[
+        P_{\text{market}}(s, z) \leq \bar{P}(s, z),
+    \]
+    with strict inequality whenever aggregate output is positive.
+    The price depression is larger in the high regime (where more firms are active and extracting at higher rates).
+\end{proposition}
+
+\begin{proposition}[Heterogeneous Default]\label{prop:hetero_default}
+    In equilibrium, high-cost firms (large $c_1^\tau$) default earlier and strand more reserves than low-cost firms.
+    The cross-sectional distribution of stranded reserve shares is right-skewed, with a concentration of outcomes near zero (efficient survivors) and a fat right tail (high-cost firms that default with substantial remaining reserves).
+\end{proposition}
+
+% ==============================================================
+% 8. COMPUTATIONAL RESULTS
+% ==============================================================
+\section{Computational Results}\label{sec:results}
+
+\subsection{Baseline Calibration}
+
+\begin{table}[htb]
+\centering
+\caption{Baseline parameter values.}
+\label{tab:params}
+\begin{tabular}{llll}
+    \toprule
+    \textbf{Parameter} & \textbf{Symbol} & \textbf{Value} & \textbf{Interpretation} \\
+    \midrule
+    \multicolumn{4}{l}{\emph{Price Process (estimated; annual frequency)}} \\
+    High-regime mean & $\mu_H$ & 4.18 & $\bar{P}_H \approx \$65$/bbl (real) \\
+    Low-regime mean & $\mu_L$ & 3.68 & $\bar{P}_L \approx \$40$/bbl (real) \\
+    AR(1) persistence & $\rho$ & 0.80 & ML estimate \\
+    Volatility & $\sigma$ & 0.27 & ML estimate \\
+    Transition $H \to L$ & $\pi_{HL}$ & 0.026 & ML estimate (2.6\%/yr) \\
+    Transition $L \to H$ & $\pi_{LH}$ & 0.84 / $\to\!0$ & data / transition scenario \\
+    \midrule
+    \multicolumn{4}{l}{\emph{Technology}} \\
+    Lifting cost & $c_1$ & 10.0 & \$/bbl baseline \\
+    Convex cost & $c_2$ & 0.5 & Intensity penalty \\
+    Fixed cost & $\phi$ & 5.0 & Shutdown threshold \\
+    Capital floor & $\kappa_0$ & 1.0 & Regularization \\
+    Capacity utilization & $\nu$ & 1.0 & $q \leq \nu K$ \\
+    Depreciation & $\delta$ & 0.1 & 10\% per period \\
+    Adjustment cost & $\psi$ & 0.5 & Investment friction \\
+    Demand slope & $\lambda$ & 0.2 & Aggregate Cournot price impact \\
+    Price floor & $\underline{P}$ & 1.0 & Minimum price \\
+    \midrule
+    \multicolumn{4}{l}{\emph{Financing}} \\
+    Interest rate & $r$ & 0.05 & 5\% \\
+    Borrowing base advance rate & $\theta$ & 0.65 & 65\% RBL advance rate \\
+    Bankruptcy cost & $\Omega$ & 10.0 & Default penalty \\
+    \midrule
+    \multicolumn{4}{l}{\emph{Preferences}} \\
+    Discount factor & $\beta$ & 0.95 & Standard \\
+    \bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Policy Function Characteristics}
+
+The solved value function and policy functions exhibit the expected qualitative features:
+
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Default region:} Default occurs in the high-debt, low-reserve corner of state space, with the boundary shifting dramatically between the high and low price regimes.
+    In the low regime, the default region expands to encompass moderate leverage ratios that would be safe in the high regime.
+
+    \item \textbf{Extraction policy:} Extraction is increasing in reserves and the price intercept, and decreasing in debt (leveraged firms extract more conservatively to preserve collateral).
+
+    \item \textbf{Shutdown region:} Near-zero reserves and low prices trigger shutdown ($q = 0$) even for firms that are not yet in default.
+
+    \item \textbf{Investment policy:} Investment is concentrated at moderate debt levels in the high regime.
+    Highly leveraged firms and firms in the low regime invest minimally, preserving cash for debt service.
+\end{itemize}
+
+\subsection{Monte Carlo Simulation}
+
+We solve the anonymous-firm Cournot industry of Section~\ref{sec:cournot} under
+the data-anchored calibration and simulate the cross-section over a $30$-period
+horizon (an industry of $N=12$ firms drawn from three lifting-cost types,
+$c_1 \in \{3, 10, 17\}$, crossed with low- and high-leverage buckets at $12\%$
+and $35\%$ of the borrowing base). We compare two calibrations that differ only
+in the permanence of the low regime: the \emph{business-as-usual} economy uses
+the estimated exit hazard $\pi_{LH}=0.84$, while the \emph{energy-transition}
+economy collapses it to $\pi_{LH}=0.02$, making the low regime near-absorbing.
+
+\begin{table}[htb]
+\centering
+\caption{Calibrated industry-equilibrium outcomes. Both columns use the
+estimated price process of Table~\ref{tab:price_estimates}; they differ only in
+the permanence of the low regime. ``Cumulative default'' is the share of firms
+that default at any point over the $30$-period horizon; the stranded share is the
+cross-firm mean of terminal-over-initial reserves.}
+\label{tab:mc_results}
+\begin{tabular}{lcc}
+    \toprule
+    \textbf{Statistic} & \textbf{Business-as-usual} & \textbf{Energy transition} \\
+     & ($\pi_{LH}=0.84$) & ($\pi_{LH}\!\to\!0$) \\
+    \midrule
+    Cumulative default rate & 3.4\% & 4.0\% \\
+    Mean stranded share & 4.7\% & 5.2\% \\
+    Median stranded share & 0.0\% & 0.0\% \\
+    High-regime market price $P_H$ & \$58 & \$56 \\
+    Low-regime market price $P_L$ & \$40 & \$39 \\
+    \bottomrule
+\end{tabular}
+\end{table}
+
+Two features of Table~\ref{tab:mc_results} are worth emphasising. First, at
+\emph{realistic real oil prices} ($\$40$--$\$65$) most reserves are economically
+recoverable, so price-and-finance-driven stranding is modest: the median firm
+strands nothing and the $\approx\!5\%$ mean is generated by the high-cost,
+high-leverage tail. This is the right-skewed distribution predicted by
+Proposition~\ref{prop:hetero_default}, and it is an economically honest number:
+it is a \emph{financial} stranding measure, distinct from and smaller than the
+$\sim\!33\%$ \emph{policy-driven} carbon-budget figure, which counts reserves left
+unburned by design rather than abandoned through default. Second, making the
+historical low-price regime nearly absorbing raises the mean stranded share only
+moderately on the rich grid (from $4.7\%$ to $5.2\%$). The counterfactual
+permanence of the low regime matters, but the estimated low price is still high
+enough for much of the industry to survive. The larger amplification comes from
+an \emph{announced permanent demand-level decline}, to which we now turn.
+
+\subsection{Event Study: An Announced Permanent Demand Decline}\label{sec:event_study}
+
+The sharpest experiment the model supports is the anticipated-shock backward
+induction of Section~\ref{sec:cournot} (here under the forward-looking lender
+variant, announcement lead $\bar\tau = 6$ periods, log-price reduction
+$\Delta = 0.5$). The industry is announced, $\bar\tau$ periods in advance, that
+demand will fall permanently; the equilibrium is solved backwards from the
+absorbing post-shock state. Table~\ref{tab:countdown} reports the equilibrium
+along the countdown, and Figure~\ref{fig:eventstudy} the simulated paths.
+
+\begin{table}[htb]
+\centering
+\caption{Equilibrium along the announcement countdown (forward-looking lender,
+$\bar\tau=6$, $\Delta=0.5$). The first row is the no-announcement baseline; the
+countdown runs chronologically from the announcement ($\tau=6$) to the demand
+wall ($\tau=0$). $Q$ and $P$ are evaluated at the median transitory state in the
+high regime.}
+\label{tab:countdown}
+\begin{tabular}{lcccc}
+    \toprule
+    $\tau$ & Industry $Q$ & Market $P$ & Default (\%) & Stranded (\%) \\
+    \midrule
+    news$-1$ & 34.67 & 58.22 & 0.1 & 4.2 \\
+    6 (announce) & 39.53 & 57.25 & 0.1 & 9.1 \\
+    5 & 37.98 & 57.56 & 0.0 & 10.9 \\
+    4 & 38.62 & 57.43 & 0.4 & 15.8 \\
+    3 & 39.35 & 57.29 & 0.3 & 17.6 \\
+    2 & 40.17 & 57.12 & 0.0 & 20.7 \\
+    1 (eve) & 48.15 & 55.53 & 0.0 & 16.7 \\
+    0 (shock) & 18.31 & 35.86 & 30.7 & 44.3 \\
+    \bottomrule
+\end{tabular}
+\end{table}
+
+The calibrated experiment tells a more disciplined story than an over-levered
+cross-section would. Three features stand out:
+
+\begin{enumerate}[leftmargin=*, label=(\alph*)]
+    \item \textbf{Stranding waits for the demand wall.} The mean stranded share
+    rises through the countdown and then jumps to $44.3\%$ once demand actually
+    falls, more than ten times the pre-news baseline ($4.2\%$). The post-shock
+    figure exceeds the McGlade--Ekins 2$^\circ$C carbon-budget range, yet it is
+    reached through a financial-default channel rather than by policy fiat.
+    \item \textbf{The countdown is a race to extract.}
+    During the countdown the period default rate stays at zero while aggregate
+    output is held high ($Q \approx 38$--$48$): surviving firms pull extraction
+    forward to monetize reserves before the wall arrives, and use the proceeds to
+    \emph{deleverage}. Figure~\ref{fig:eventstudy} shows mean leverage
+    $B/(\theta P R)$ falling from $0.34$ toward zero across the countdown, which
+    is precisely why few firms default before the shock.
+    \item \textbf{The forced default at $\tau=0$ is the margin call.} When the
+    demand wall hits, the high regime intercept has fallen to $\bar P_H^{\text{post}}\approx\$40$
+    and the market price to $\$36$; the borrowing base contracts and the
+    high-cost, high-leverage archetypes that have not fully delevered are forced
+    into default ($30.7\%$), stranding their remaining reserves.
+\end{enumerate}
+
+\begin{figure}[htb]
+    \centering
+    \includegraphics[width=\linewidth]{../figures/rich_anticipated_paths.pdf}
+    \caption{Simulated industry paths through the announced transition
+    (pre-news $\to$ announcement $\to$ shock; mean $\pm 1\sigma$ across paths).
+    The announcement (dotted) and the demand wall (dashed) are marked. Market
+    price holds near \$57 through the countdown and collapses to $\sim\$36$ at the
+    wall; output is sustained then collapses; mean leverage $B/(\theta P R)$
+    declines as firms race to extract and pay down debt, which limits default to
+    the demand wall itself.}
+    \label{fig:eventstudy}
+\end{figure}
+
+A comparison with a myopic-lender variant clarifies the mechanism. At the demand
+wall, the forward-looking lender case strands $44.3\%$ of reserves with a
+$30.7\%$ default rate, while the myopic-lender case strands $42.3\%$ with a
+$28.9\%$ default rate. Anticipatory tightening therefore matters, but it is
+second-order relative to the permanent fall in the demand intercept. In this
+calibration, the dominant force is the realized collapse in collateral value and
+cash flow at $\tau=0$, not lender foresight alone.
+
+\subsection{Sensitivity Analysis}
+
+\begin{table}[htb]
+\centering
+\caption{Permanence sweep. The low-regime exit hazard $\pi_{LH}$ is varied while
+holding the estimated price levels and $H\!\to\!L$ hazard fixed. The sweep uses
+the production grid with $100$ simulation paths.}
+\label{tab:permanence_sweep}
+\begin{tabular}{lccc}
+    \toprule
+    $\pi_{LH}$ & Mean stranded share & Cumulative default & Low-regime price $P_L$ \\
+    \midrule
+    0.840 & 4.2\% & 3.8\% & \$39.6 \\
+    0.400 & 5.6\% & 4.8\% & \$39.6 \\
+    0.200 & 7.1\% & 5.0\% & \$39.4 \\
+    0.100 & 6.5\% & 4.0\% & \$39.5 \\
+    0.050 & 8.1\% & 7.8\% & \$39.2 \\
+    0.020 & 8.4\% & 7.3\% & \$38.8 \\
+    0.005 & 7.3\% & 8.1\% & \$38.6 \\
+    \bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[htb]
+    \centering
+    \includegraphics[width=0.88\linewidth]{../figures/rich_permanence_sweep.pdf}
+    \caption{Sensitivity to low-regime permanence. Lower $\pi_{LH}$ makes the
+    low regime more persistent. Holding the estimated low price fixed, stranding
+    and default rise as cyclical price risk becomes a near-permanent transition,
+    though the response is smaller than in the announced demand-decline
+    experiment because the estimated low price remains near \$40/bbl.}
+    \label{fig:permanence_sweep}
+\end{figure}
+
+The permanence sweep in Table~\ref{tab:permanence_sweep} and
+Figure~\ref{fig:permanence_sweep} is the cleanest test of the paper's central
+counterfactual. Holding the estimated price levels fixed, collapsing
+$\pi_{LH}$ from its data value ($0.84$) toward zero raises mean stranding from
+about $4\%$ to $7$--$8\%$ and roughly doubles cumulative default. The result is
+not perfectly monotone point by point because the MPRE residual and default
+boundary introduce simulation noise, but the economic gradient is clear:
+permanence turns a survivable cyclical low-price spell into a persistent
+collateral impairment.
+
+\begin{table}[htb]
+\centering
+\caption{Borrowing-base advance-rate sweep. Outcomes are reported for the
+business-as-usual and near-absorbing transition calibrations.}
+\label{tab:theta_sweep}
+\begin{tabular}{lcccc}
+    \toprule
+    $\theta$ & BAU stranded & BAU default & Transition stranded & Transition default \\
+    \midrule
+    0.45 & 3.3\% & 0.6\% & 5.4\% & 3.0\% \\
+    0.55 & 5.8\% & 2.0\% & 4.8\% & 5.2\% \\
+    0.65 & 7.1\% & 4.4\% & 5.8\% & 5.4\% \\
+    0.75 & 7.9\% & 7.2\% & 9.3\% & 9.6\% \\
+    \bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[htb]
+    \centering
+    \includegraphics[width=0.88\linewidth]{../figures/rich_theta_sweep.pdf}
+    \caption{Sensitivity to the RBL advance rate $\theta$. More generous lending
+    relaxes the borrowing base in the short run, but also permits greater
+    leverage. In the calibrated range the leverage-amplification effect
+    dominates, so default and stranding rise with $\theta$.}
+    \label{fig:theta_sweep}
+\end{figure}
+
+The borrowing-base sweep in Table~\ref{tab:theta_sweep} and
+Figure~\ref{fig:theta_sweep} resolves an ambiguity in the mechanism. A higher
+advance rate $\theta$ raises collateral capacity today, which can help firms
+survive ordinary liquidity pressure. But it also allows the same reserve base to
+support more debt. In the calibrated industry the second effect dominates:
+higher $\theta$ increases both default and stranding, especially once the
+low-price state becomes persistent. Financial regulation that limits reserve
+advance rates therefore reduces stranded-barrel exposure by preventing leverage
+from building up against reserves whose value is transition-sensitive.
+
+\subsection{Scenario Analysis}
+
+We consider three calibration scenarios:
+
+\begin{table}[htb]
+\centering
+\caption{Scenario comparison.}
+\label{tab:scenarios}
+\begin{tabular}{lcccc}
+    \toprule
+    \textbf{Scenario} & \textbf{$\mu_L$} & \textbf{$\pi_{HL}$} & \textbf{$\pi_{LH}$} & \textbf{Character} \\
+    \midrule
+    Business-as-usual (estimated) & 3.68 & 0.026 & 0.84 & Cyclical price risk only \\
+    Energy transition & 3.68 & 0.026 & 0.02 & Near-absorbing low regime \\
+    Green Transition & 3.2 & 0.05 & 0.01 & Deeper, faster decarbonization \\
+    Conflict & 3.68 & 0.05 & 0.84 & Elevated transition hazard, no permanence \\
+    \bottomrule
+\end{tabular}
+\end{table}
+
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Green Transition:} Higher transition risk and a deeper low-regime price would combine the permanence mechanism with a lower post-transition demand level. This is the scenario most closely mirrored by the anticipated-shock experiment above, where the log-price reduction $\Delta=0.5$ pushes the post-wall market price into the mid-\$30s.
+
+    \item \textbf{Conflict:} A higher $H\!\to\!L$ hazard with a still-transient low regime produces more frequent distress episodes, but not the persistent collateral impairment that drives transition stranding. In the model, volatility alone is less damaging than a credible belief that low demand is permanent.
+\end{itemize}
+
+% ==============================================================
+% 9. COURNOT RESULTS
+% ==============================================================
+\section{Cournot Equilibrium Results}\label{sec:cournot_results}
+
+\subsection{Industry Configuration}
+
+The Cournot equilibrium is computed with the following industry parameters:
+
+\begin{center}
+\begin{tabular}{lll}
+    \toprule
+    \textbf{Parameter} & \textbf{Symbol} & \textbf{Value} \\
+    \midrule
+    Number of firms & $N$ & 12 \\
+    Lifting-cost types & $T$ & 3 ($c_1 \in \{3, 10, 17\}$) \\
+    Leverage buckets & &2 (low $12\%$, high $35\%$ of borrowing base) \\
+    Initial reserve mean & &80\% of $R_{\max}$ \\
+    Initial capacity mean & &65\% of $K_{\max}$ \\
+    Simulation paths $\times$ horizon & &$120 \times 30$ \\
+    Inverse demand slope (aggregate) & $\lambda$ & 0.2 \\
+    MPRE damping & $\gamma$ & 0.5 \\
+    \bottomrule
+\end{tabular}
+\end{center}
+
+The six archetypes (three lifting-cost types crossed with two leverage buckets)
+map to recognisable segments of the global supply curve: a low-cost, low-leverage
+producer ($c_1\approx\$3$) stands in for Gulf onshore output, while a high-cost,
+high-leverage producer ($c_1\approx\$17$) stands in for marginal unconventional
+or remote-offshore output. Figure~\ref{fig:cournot_state} plots the resulting
+equilibrium aggregate output and market-clearing price by regime.
+
+\begin{figure}[htb]
+    \centering
+    \includegraphics[width=0.9\linewidth]{../figures/calibrated_cournot_state_summary.pdf}
+    \caption{Calibrated Cournot equilibrium: aggregate output $Q^*(s,z)$ and
+    market-clearing price $P^*(s,z)$ across the transitory state $z$, separately
+    for the high and low regimes. Output collapses and price falls in the low
+    regime as the high-cost segment of the industry curtails or shuts down.}
+    \label{fig:cournot_state}
+\end{figure}
+
+\subsection{Equilibrium Characterization}
+
+The mean-field fixed point is iterated with a capped relaxation; the aggregate
+default rate and stranded share stabilize within roughly ten iterations, though
+the rivals'-output residual exhibits residual Monte Carlo noise at the simulation
+budget used here (a known feature of simulation-based MPRE with a sharp default
+boundary, mitigated at higher path counts). Key equilibrium features:
+
+\begin{enumerate}[leftmargin=*, label=(\alph*)]
+    \item \textbf{Price depression:} Under the calibrated aggregate demand slope, equilibrium market prices are about ten percent below the exogenous intercept ($\approx\$58$ versus $\$65$ in the high regime), and proportionally smaller in the low regime where high-cost output shuts down.
+
+    \item \textbf{Type-specific policies:} Low-cost firms (small $c_1$) extract more aggressively and survive longer.
+    High-cost firms default earlier, contributing to industry consolidation over time.
+
+    \item \textbf{Active firm share:} The fraction of active (non-defaulted) firms declines monotonically over the simulation horizon, with sharper declines following regime shifts.
+
+    \item \textbf{Output dynamics:} Total industry output initially rises as firms deplete reserves, then falls as defaults remove producers from the market.
+    After a regime shift, output collapses as surviving firms reduce extraction and defaulting firms exit.
+\end{enumerate}
+
+\subsection{Comparison: Single-Firm vs.\ Cournot}
+
+\begin{table}[htb]
+\centering
+\caption{Comparison of single-firm and Cournot equilibrium outcomes.}
+\label{tab:comparison}
+\begin{tabular}{lcc}
+    \toprule
+    \textbf{Metric} & \textbf{Single-Firm} & \textbf{Cournot} \\
+    \midrule
+    Realized market price & $\bar{P}(s, z)$ & $\bar{P}(s, z) - \lambda Q$ \\
+    Price in high regime (calibrated) & $\bar P_H\approx\$65$ & $\approx\$58$ \\
+    Default rate & Moderate & Higher \\
+    Mean stranded share & Moderate & Higher \\
+    Output coordination & None & Implicit (via price) \\
+    \bottomrule
+\end{tabular}
+\end{table}
+
+The Cournot extension produces higher default rates and more stranding because the endogenous price depression reduces cash flows and collateral values for all firms, amplifying the margin-call dynamic relative to the single-firm model with exogenous prices. Under the calibrated aggregate demand slope ($\lambda=0.2$) the equilibrium price depression is modest (the high-regime market price of $\approx\$58$ sits about $11\%$ below the $\$65$ intercept), consistent with the $10$--$30\%$ range emphasised by the price-impact literature and far below the values implied by the single-firm demand slope applied naively to industry aggregates. The quantitative outcomes of the industry equilibrium are reported in Tables~\ref{tab:mc_results}--\ref{tab:theta_sweep} and Figures~\ref{fig:cournot_state}--\ref{fig:theta_sweep}.
+
+% ==============================================================
+% 10. COMPUTATIONAL IMPLEMENTATION
+% ==============================================================
+\section{Computational Implementation}\label{sec:computation}
+
+\subsection{Software Architecture}
+
+The model is implemented as a Python package (\texttt{stranded\_barrels\_model/}) with the following modular structure:
+
+\begin{center}
+\begin{tabular}{ll}
+    \toprule
+    \textbf{Module} & \textbf{Purpose} \\
+    \midrule
+    \texttt{parameters.py} & Dataclass with all model parameters and validation \\
+    \texttt{price\_process.py} & Regime-switching price process and Rouwenhorst grid \\
+    \texttt{costs.py} & Extraction costs, capacity constraints, and technology \\
+    \texttt{bellman.py} & Vectorized VFI solver with thread-parallel slices \\
+    \texttt{cournot\_mpre.py} & Anonymous-firm Cournot fixed-point iteration \\
+    \texttt{anticipated\_shock.py} & Backward induction for announced demand declines \\
+    \texttt{visualization.py} & Publication-quality figure generation \\
+    \texttt{run\_calibrated.py} & Baseline calibrated run \\
+    \texttt{run\_calibrated\_rich.py} & Rich calibration, sweeps, and event-study run \\
+    \bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Performance Optimizations}
+
+The Bellman solver employs several optimizations to make the large state space tractable:
+
+\begin{enumerate}[leftmargin=*, label=(\roman*)]
+    \item \textbf{Precomputed joint transition weights:} The $(2 \times n_z)$-dimensional expectation is reduced to a single matrix-vector multiply per state, eliminating a double loop over $(s', z')$ at each VFI iteration.
+
+    \item \textbf{Vectorized slice computation:} For each $(s, z_i)$ pair, the entire $(n_R \times n_K \times n_B)$ slice is computed using NumPy broadcasting, avoiding Python-level loops over states.
+
+    \item \textbf{Thread-parallel dispatch:} The $2 \times n_z$ independent slices are dispatched to a thread pool (\texttt{concurrent.futures.ThreadPoolExecutor}), utilizing all available CPU cores.
+
+    \item \textbf{Precomputed-coordinate trilinear interpolation:} Next-period value lookups use \texttt{scipy.ndimage.map\_coordinates} (a compiled trilinear gather) rather than constructing a \texttt{RegularGridInterpolator} per action. The key observation is that the next-state coordinates $(R',K',B')$ and the feasibility mask are \emph{independent of the value function}: they depend only on the fixed grids and the static cash-flow map, so the expensive interpolation setup is amortized and each value-function iteration reduces to one matrix-vector contraction plus one compiled gather. Because every next state lies inside the grid by construction, this gather is numerically identical to the previous interpolant (agreement to machine precision, $<10^{-12}$) while running roughly $7\times$ faster, which is what makes the higher-resolution calibrated runs tractable.
+
+    \item \textbf{Non-uniform debt grid:} Clustering grid points in the distress region improves policy accuracy where it matters most, without increasing overall grid size.
+\end{enumerate}
+
+\subsection{Runtime Profiles}
+
+The implementation supports three runtime profiles:
+
+\begin{center}
+\small
+\begin{tabular}{llll}
+    \toprule
+    \textbf{Profile} & \textbf{State Space} & \textbf{Simulations} & \textbf{Approx.\ Time} \\
+    \midrule
+    Quick & $10 \times 6 \times 20 \times 2 \times 5$ & $4 \times 5$ & seconds \\
+    Sweep / shock & $14 \times 8 \times 28 \times 2 \times 7$ & $60$--$100 \times 30$ & minutes \\
+    Rich Cournot & $18 \times 10 \times 36 \times 2 \times 9$ & $120 \times 30$ & $103.8$ min \\
+    Single-firm fine & up to $80 \times 30 \times 100 \times 2 \times 11$ & &$\sim\!15$ min/solve \\
+    \bottomrule
+\end{tabular}
+\end{center}
+
+\noindent The acceleration described above reduces the per-iteration cost of the
+$14 \times 8 \times 28 \times 2 \times 7$ block from roughly $630$\,ms to
+$90$\,ms (a $7\times$ speedup measured on Apple Silicon). The full rich run,
+including the core MPRE calibrations, permanence sweep, borrowing-base sweep, and
+anticipated-shock variants, completed in $103.8$ minutes.
+
+% ==============================================================
+% 11. RELATED LITERATURE
+% ==============================================================
+\section{Related Literature}\label{sec:literature}
+
+This paper connects several strands of the economics and finance literature.
+
+\textbf{Stranded assets and energy transition risk.}
+The stranded assets concept originates with Carbon Tracker \cite{carbontracker2013} and has been formalized in the climate economics literature by van der Ploeg and Rezai \cite{vanderploeg2020}, Dietz et al.\ \cite{dietz2016}, and Mercure et al.\ \cite{mercure2018}.
+Our contribution is to model the \emph{financial channel} through which stranding occurs, namely the interaction between reserve-based lending and permanent price shifts.
+
+\textbf{Real options in natural resource extraction.}
+The Hotelling \cite{hotelling1931} framework and its stochastic extensions by Pindyck \cite{pindyck1980, pindyck1981} provide the foundation for optimal extraction under price uncertainty.
+Brennan and Schwartz \cite{brennan1985} value natural resource investments as real options.
+We add debt, collateral constraints, and regime-switching to this tradition.
+
+\textbf{Dynamic models with financial frictions.}
+Our financing block draws on the corporate finance literature on borrowing constraints and default.
+Hennessy and Whited \cite{hennessy2007} study dynamic capital structure with investment.
+DeMarzo and Fishman \cite{demarzo2007} analyze optimal long-term financial contracting.
+Livdan, Sapriza, and Zhang \cite{livdan2009} link financial constraints to asset pricing.
+Our setting differs in the depletable nature of the asset base, which creates a secular decline in collateral value even absent price shocks.
+
+\textbf{Industry equilibrium models.}
+The Cournot MPRE framework follows Hopenhayn \cite{hopenhayn1992} (industry dynamics with entry and exit) and Ericson and Pakes \cite{ericson1995} (Markov-perfect industry dynamics).
+Our anonymous-firm approach with i.i.d.\ heterogeneity is closest to the mean-field game literature \cite{lasry2007, huang2006}, applied to exhaustible resource industries.
+
+\textbf{Climate finance and financial regulation.}
+The paper also speaks to the regulatory literature on climate stress testing. The model provides a micro-founded channel from transition scenarios to lender losses: a permanent decline in collateral value tightens the borrowing base precisely when cash flow falls. This makes reserve-backed oil lending a natural setting for climate stress tests that distinguish between ordinary commodity-price volatility and a credible permanent demand transition.
+
+% ==============================================================
+% 12. LIMITATIONS AND EXTENSIONS
+% ==============================================================
+\section{Limitations and Extensions}\label{sec:limitations}
+
+\begin{enumerate}[leftmargin=*, label=(\roman*)]
+    \item \textbf{No entry:} The model features exit (default) but no entry of new firms.
+    In practice, low-cost producers or new technology (e.g., enhanced oil recovery) could enter after a price shock, partially offsetting the supply reduction from defaults.
+
+    \item \textbf{Fixed intervention time:} The borrowing base redetermination is modelled as contemporaneous.
+    In practice, there is a lag between price changes and borrowing base adjustments, which provides a buffer.
+    Incorporating stochastic redetermination timing would enrich the model.
+
+    \item \textbf{No equity issuance:} The firm cannot raise equity to delever.
+    Adding a costly equity issuance option would reduce default rates and provide an additional margin of adjustment.
+
+    \item \textbf{Operator fatigue analog:} The fixed capacity utilization $\nu$ does not capture depletion-dependent productivity decline (e.g., falling reservoir pressure).
+    A state-dependent $\nu(R)$ would generate more realistic extraction profiles.
+
+    \item \textbf{Strategic interaction:} The Cournot MPRE treats rival output as a deterministic schedule.
+    A full dynamic game with strategic behaviour (e.g., predatory extraction, cooperative output restriction) is left to future work.
+
+    \item \textbf{Hedging:} The model does not allow the firm to hedge price risk through futures or options.
+    In practice, many producers hedge a portion of their output, which would reduce the incidence of borrowing base violations.
+
+    \item \textbf{Empirical validation:} The model has not yet been validated against historical episodes of oil producer distress (e.g., the 2014--2016 oil price collapse, the 2020 COVID-induced crash).
+    Calibration to firm-level data from Compustat, reserve disclosures, or commercial field-level datasets would permit direct testing of the model's predicted default and stranding gradients.
+\end{enumerate}
+
+These limitations all point in the same direction: the current model is best read as a disciplined mechanism paper rather than a full empirical forecast of global stranded reserves. It isolates the balance-sheet channel by abstracting from multi-product firms, public intervention, hedging programs, equity issuance, and lender networks. Adding those margins would likely reduce some default probabilities, but would not remove the central comparative static that permanent demand impairment is more dangerous than transitory volatility because it simultaneously erodes cash flow and collateral.
+
+% ==============================================================
+% 13. CONCLUSION
+% ==============================================================
+\section{Conclusion}
+
+This paper set out to reclaim a word. In the climate-finance discourse, ``stranded assets'' has hardened into a synonym for a carbon-budget residual, the tonnage a planner must forbid to hold the line on temperature. We have argued, and then shown, that for the people who actually bear the risk, the producers, their lenders, and the regulators who supervise them, stranding is something quite different: an equilibrium outcome of a collateralized debt contract written on a price process that can break. The mechanism is a familiar one. Reserve-based lending pins debt capacity to the spot value of underground oil; a permanent price decline marks that collateral down and chokes off cash flow in the same instant; the borrowing base fails to roll; and reserves that are physically present and privately profitable are abandoned in default. Stranding, on this account, is a financial phenomenon before it is a geological or a regulatory one, and it follows fairly directly from the way the industry is financed.
+
+Our principal findings are:
+
+\begin{enumerate}[leftmargin=*, label=(\arabic*)]
+    \item The \textbf{permanence of the price shock} is the critical determinant of stranding.
+    Transitory shocks of comparable magnitude are survivable; permanent regime shifts trigger the double-hit mechanism that forces default. In the calibrated permanence sweep, reducing the low-regime exit hazard from its historical value toward zero raises mean stranding from about $4\%$ to $7$--$8\%$ even without changing the estimated low price.
+
+    \item \textbf{Leverage amplifies transition risk.}
+    The same firm with lower debt-to-collateral ratios survives regime shifts that push highly leveraged firms into default.
+    The borrowing base constraint acts as a financial accelerator, converting moderate price declines into discrete default events. In the borrowing-base sweep, default and stranding rise with the RBL advance rate because greater debt capacity dominates the short-run liquidity benefit of looser collateral constraints.
+
+    \item \textbf{Announced demand declines create a race to extract.}
+    In the anticipated-shock experiment, firms increase output and delever during the countdown, so default is limited before the shock. Once the demand wall arrives, however, market price falls to the mid-\$30s, default rises to $30.7\%$, and mean stranding reaches $44.3\%$.
+
+    \item In the \textbf{Cournot equilibrium}, endogenous price depression from aggregate extraction amplifies the margin-call dynamic relative to the single-firm model.
+    Industry consolidation through default partially offsets this effect over time, as the exit of high-cost firms raises the market-clearing price for survivors.
+
+    \item \textbf{Reducing leverage} and \textbf{credibly managing transition speed} are the most effective policy levers for reducing stranded reserves.
+    More conservative reserve advance rates lower stranded-barrel exposure; gradual and credible transition policy gives firms time to extract, delever, and retire high-cost capacity before the collateral shock arrives.
+\end{enumerate}
+
+Two of these results are best held together, because the tension between them is the paper's most important finding. At the real oil prices that have actually prevailed, financial stranding is \emph{small}, a few percent of reserves, confined to the high-cost, levered tail. A model built to alarm could have been tuned to reproduce the literature's headline figures; this one, disciplined by the data it is estimated on, does not. And yet the same model, faced with a transition that is both \emph{permanent} and \emph{deep}, strands close to half of industry reserves and pushes a third of firms into default, and it does so abruptly, in the single period when the demand wall arrives and the collateral the debt was written against falls away beneath it. What this reveals is subtle. The oil industry is not especially fragile in ordinary times. Its vulnerability lies elsewhere: the very feature that keeps it robust through ordinary cycles, a borrowing base that flexes with price, is also the channel through which a decline believed to be permanent does its damage. Resilience to the transitory and vulnerability to the permanent turn out to be two sides of the same contract.
+
+This carries an uncomfortable corollary for climate policy. Credibility is the entire purpose of a transition announcement, and credibility is also what triggers the margin call. A policy too weak to be believed leaves the carbon in the ground only on paper; a policy strong enough to be believed re-prices the collateral at once, long before a single barrel of demand has actually been destroyed. The lead time between announcement and realization is therefore more than an administrative detail. It is a financial-stability instrument in its own right, the interval over which levered producers can extract, delever, and retire high-cost capacity before the borrowing base is withdrawn from under them. Supervising the reserve-based lending contract, and managing the \emph{speed} of a credible transition, are part of the work of decarbonization rather than a footnote to it. On the evidence assembled here, they are much of what separates an orderly wind-down from a disorderly one. A climate stress test that treats transition risk as a simple revenue haircut, leaving the collateral redetermination out, will miss the mechanism altogether.
+
+The framework, its calibration, and its complete computational implementation are released in the open. We hope the questions it has tried to make precise will be pressed further, and answered better, by others: how much stranding is financial, how much of that is leverage, and how much lead time buys orderliness.
+
+% ==============================================================
+% REFERENCES
+% ==============================================================
+\newpage
+\begin{thebibliography}{99}
+
+\bibitem{carbontracker2013}
+Carbon Tracker Initiative, ``Unburnable Carbon 2013: Wasted Capital and Stranded Assets,'' 2013.
+
+\bibitem{iea2021}
+International Energy Agency, \emph{Net Zero by 2050: A Roadmap for the Global Energy Sector}, Paris, 2021.
+
+\bibitem{esty2004}
+B.~C.~Esty, \emph{Modern Project Finance: A Casebook}, Wiley, 2004.
+
+\bibitem{vanderploeg2020}
+F.~van der Ploeg and A.~Rezai, ``Stranded Assets in the Transition to a Carbon-Free Economy,'' \emph{Annual Review of Resource Economics}, Vol.~12, 2020.
+
+\bibitem{dietz2016}
+S.~Dietz, A.~Bowen, C.~Dixon, and P.~Gradwell, ```Climate Value at Risk' of Global Financial Assets,'' \emph{Nature Climate Change}, Vol.~6, 2016.
+
+\bibitem{mercure2018}
+J.-F.~Mercure, H.~Pollitt, J.~E.~Vi\~{n}uales, et al., ``Macroeconomic Impact of Stranded Fossil Fuel Assets,'' \emph{Nature Climate Change}, Vol.~8, 2018.
+
+\bibitem{hotelling1931}
+H.~Hotelling, ``The Economics of Exhaustible Resources,'' \emph{Journal of Political Economy}, Vol.~39, No.~2, 1931.
+
+\bibitem{pindyck1980}
+R.~S.~Pindyck, ``Uncertainty and Exhaustible Resource Markets,'' \emph{Journal of Political Economy}, Vol.~88, No.~6, 1980.
+
+\bibitem{pindyck1981}
+R.~S.~Pindyck, ``The Optimal Production of an Exhaustible Resource When Price Is Exogenous and Stochastic,'' \emph{Scandinavian Journal of Economics}, Vol.~83, No.~2, 1981.
+
+\bibitem{brennan1985}
+M.~J.~Brennan and E.~S.~Schwartz, ``Evaluating Natural Resource Investments,'' \emph{Journal of Business}, Vol.~58, No.~2, 1985.
+
+\bibitem{hennessy2007}
+C.~A.~Hennessy and T.~M.~Whited, ``How Costly Is External Financing? Evidence from a Structural Estimation,'' \emph{Journal of Finance}, Vol.~62, No.~4, 2007.
+
+\bibitem{demarzo2007}
+P.~M.~DeMarzo and M.~J.~Fishman, ``Optimal Long-Term Financial Contracting,'' \emph{Review of Financial Studies}, Vol.~20, No.~6, 2007.
+
+\bibitem{livdan2009}
+D.~Livdan, H.~Sapriza, and L.~Zhang, ``Financially Constrained Stock Returns,'' \emph{Journal of Finance}, Vol.~64, No.~4, 2009.
+
+\bibitem{hopenhayn1992}
+H.~A.~Hopenhayn, ``Entry, Exit, and Firm Dynamics in Long Run Equilibrium,'' \emph{Econometrica}, Vol.~60, No.~5, 1992.
+
+\bibitem{ericson1995}
+R.~Ericson and A.~Pakes, ``Markov-Perfect Industry Dynamics: A Framework for Empirical Work,'' \emph{Review of Economic Studies}, Vol.~62, No.~1, 1995.
+
+\bibitem{lasry2007}
+J.-M.~Lasry and P.-L.~Lions, ``Mean Field Games,'' \emph{Japanese Journal of Mathematics}, Vol.~2, No.~1, 2007.
+
+\bibitem{huang2006}
+M.~Huang, R.~P.~Malham\'{e}, and P.~E.~Caines, ``Large Population Stochastic Dynamic Games: Closed-Loop McKean--Vlasov Systems and the Nash Certainty Equivalence Principle,'' \emph{Communications in Information and Systems}, Vol.~6, No.~3, 2006.
+
+\bibitem{rouwenhorst1995}
+K.~G.~Rouwenhorst, ``Asset Pricing Implications of Equilibrium Business Cycle Models,'' in T.~F.~Cooley (ed.), \emph{Frontiers of Business Cycle Research}, Princeton University Press, 1995.
+
+\bibitem{hamilton1989}
+J.~D.~Hamilton, ``A New Approach to the Economic Analysis of Nonstationary Time Series and the Business Cycle,'' \emph{Econometrica}, Vol.~57, No.~2, 1989.
+
+\bibitem{feller1968}
+W.~Feller, \emph{An Introduction to Probability Theory and Its Applications}, Vol.~1, 3rd ed., Wiley, 1968.
+
+\end{thebibliography}
+
+% ==============================================================
+% APPENDIX: CODE LISTING
+% ==============================================================
+\newpage
+\appendix
+\section{Code Overview}\label{app:code}
+
+The complete implementation is available as a Python package.
+Below we provide abbreviated listings of the key computational components.
+
+\subsection{Model Parameters}
+
+\begin{lstlisting}[caption={Parameter dataclass (abbreviated).}, label={lst:params}]
+@dataclass
+class ModelParameters:
+    # Price process (ML estimates on real WTI, annual frequency)
+    mu_H: float = 4.18         # P_H ~ $65 (real)
+    mu_L: float = 3.68         # P_L ~ $40 (real)
+    rho: float = 0.80          # AR(1) persistence
+    sigma: float = 0.27        # Volatility
+    pi_HL: float = 0.026       # H -> L hazard (2.6%/yr)
+    pi_LH: float = 0.84        # L -> H hazard (transient; scenario -> 0)
+
+    # Technology
+    c1: float = 10.0           # Lifting cost
+    c2: float = 0.5            # Convex cost
+    phi: float = 5.0           # Fixed cost
+    delta: float = 0.1         # Depreciation
+    inverse_demand_slope: float = 0.2   # aggregate Cournot demand slope
+
+    # Financing
+    r: float = 0.05            # Interest rate (real)
+    theta: float = 0.65        # RBL advance rate
+    Omega: float = 10.0        # Bankruptcy cost
+    beta: float = 0.95         # Discount factor
+\end{lstlisting}
+
+\subsection{Rollover Gap Computation}
+
+\begin{lstlisting}[caption={Vectorized rollover gap (abbreviated).}, label={lst:gap}]
+def rollover_gap(self, B, P, R, K, q, I):
+    required = (1 + self.r) * B
+    R_next = R - q
+    realized_price = self.costs.effective_price(P, q)
+    collateral_value = self.theta * realized_price * R_next
+    CF = self.costs.cash_flow(P, q, K, I)
+    return required - collateral_value - CF
+\end{lstlisting}
+
+\subsection{Bellman Update (Core Slice)}
+
+\begin{lstlisting}[caption={Expected value via joint transition weights (abbreviated).}, label={lst:ev}]
+# Expected continuation value: matrix-vector multiply
+V_flat = V_snap.reshape(n_R, n_K, n_B, -1)
+w = self._joint_weights[s, iz]   # (n_s * n_z,)
+EV_grid = V_flat @ w              # (n_R, n_K, n_B)
+
+# Trilinear interpolation for off-grid queries
+interp = RegularGridInterpolator(
+    (self.R_grid, self.K_grid, self.B_grid),
+    EV_grid, method='linear',
+    bounds_error=False, fill_value=None)
+\end{lstlisting}
+
+\subsection{Running the Model}
+
+\begin{lstlisting}[caption={Command-line interface.}, label={lst:cli}]
+# Baseline calibrated industry run
+python3 run_calibrated.py
+
+# Rich run used in this paper (core results, sweeps, event studies)
+python3 run_calibrated_rich.py
+
+# Smoke test the rich pipeline
+python3 run_calibrated_rich.py --smoke
+
+# Render the rich numerical output as paper-ready tables
+python3 results_rich_to_tex.py
+\end{lstlisting}
+
+\newpage
+\begin{center}
+    {End of Document}
+\end{center}
+
+\end{document}
